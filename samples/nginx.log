@@ -1,0 +1,120 @@
+192.0.2.1 - - [02/Dec/2026:10:14:00 +0000] "GET /orders HTTP/1.1" 200 157
+2026/12/02 10:14:01 [error] 421#0: *1 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:02 [error] 421#0: *2 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:03 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:04 [error] 421#0: *4 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:05 [error] 421#0: *5 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:06 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:07 [error] 421#0: *7 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:08 [error] 421#0: *8 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:09 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:10 [error] 421#0: *10 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:11 [error] 421#0: *11 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:12 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:13 [error] 421#0: *13 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:14 [error] 421#0: *14 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:15 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:16 [error] 421#0: *16 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:17 [error] 421#0: *17 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:18 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:19 [error] 421#0: *19 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:20 [error] 421#0: *20 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:21 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:22 [error] 421#0: *22 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:23 [error] 421#0: *23 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:24 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:25 [error] 421#0: *25 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:26 [error] 421#0: *26 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:27 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:28 [error] 421#0: *28 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:29 [error] 421#0: *29 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:30 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:31 [error] 421#0: *31 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:32 [error] 421#0: *32 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:33 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:34 [error] 421#0: *34 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:35 [error] 421#0: *35 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:36 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:37 [error] 421#0: *37 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:38 [error] 421#0: *38 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:39 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:40 [error] 421#0: *40 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:41 [error] 421#0: *41 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:42 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:43 [error] 421#0: *43 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:44 [error] 421#0: *44 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:45 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:46 [error] 421#0: *46 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:47 [error] 421#0: *47 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:48 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:49 [error] 421#0: *49 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:50 [error] 421#0: *50 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:51 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:52 [error] 421#0: *52 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:53 [error] 421#0: *53 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:54 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:55 [error] 421#0: *55 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:56 [error] 421#0: *56 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:14:57 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:14:58 [error] 421#0: *58 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:14:59 [error] 421#0: *59 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:00 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:01 [error] 421#0: *61 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:02 [error] 421#0: *62 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:03 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:04 [error] 421#0: *64 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:05 [error] 421#0: *65 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:06 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:07 [error] 421#0: *67 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:08 [error] 421#0: *68 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:09 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:10 [error] 421#0: *70 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:11 [error] 421#0: *71 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:12 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:13 [error] 421#0: *73 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:14 [error] 421#0: *74 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:15 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:16 [error] 421#0: *76 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:17 [error] 421#0: *77 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:18 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:19 [error] 421#0: *79 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:20 [error] 421#0: *80 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:21 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:22 [error] 421#0: *82 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:23 [error] 421#0: *83 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:24 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:25 [error] 421#0: *85 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:26 [error] 421#0: *86 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:27 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:28 [error] 421#0: *88 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:29 [error] 421#0: *89 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:30 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:31 [error] 421#0: *91 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:32 [error] 421#0: *92 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:33 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:34 [error] 421#0: *94 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:35 [error] 421#0: *95 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:36 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:37 [error] 421#0: *97 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:38 [error] 421#0: *98 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:39 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:40 [error] 421#0: *100 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:41 [error] 421#0: *101 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:42 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:43 [error] 421#0: *103 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:44 [error] 421#0: *104 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:45 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:46 [error] 421#0: *106 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:47 [error] 421#0: *107 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:48 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:49 [error] 421#0: *109 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:50 [error] 421#0: *110 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:51 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:52 [error] 421#0: *112 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:53 [error] 421#0: *113 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:54 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:55 [error] 421#0: *115 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:56 [error] 421#0: *116 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+192.0.2.1 - - [02/Dec/2026:10:15:57 +0000] "GET /orders HTTP/1.1" 502 157
+2026/12/02 10:15:58 [error] 421#0: *118 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"
+2026/12/02 10:15:59 [error] 421#0: *119 connect() failed (111: Connection refused) while connecting to upstream, upstream: "http://orders:8080"

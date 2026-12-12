@@ -1,0 +1,2175 @@
+2026-12-08T08:30:00.000Z INFO queue poll complete
+2026-12-08T08:30:10.000Z INFO queue poll complete
+2026-12-08T08:30:20.000Z INFO queue poll complete
+2026-12-08T08:30:30.000Z INFO queue poll complete
+2026-12-08T08:30:40.000Z INFO queue poll complete
+2026-12-08T08:30:50.000Z INFO queue poll complete
+2026-12-08T08:31:00.000Z INFO queue poll complete
+2026-12-08T08:31:00.000Z ERROR job failed request_id=600
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:00.000Z ERROR job failed request_id=601
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:00.000Z ERROR job failed request_id=602
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:10.000Z INFO queue poll complete
+2026-12-08T08:31:10.000Z ERROR job failed request_id=700
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:10.000Z ERROR job failed request_id=701
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:10.000Z ERROR job failed request_id=702
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:10.000Z ERROR job failed request_id=703
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:20.000Z INFO queue poll complete
+2026-12-08T08:31:20.000Z ERROR job failed request_id=800
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:30.000Z INFO queue poll complete
+2026-12-08T08:31:30.000Z ERROR job failed request_id=900
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:30.000Z ERROR job failed request_id=901
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:40.000Z INFO queue poll complete
+2026-12-08T08:31:40.000Z ERROR job failed request_id=1000
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:40.000Z ERROR job failed request_id=1001
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:40.000Z ERROR job failed request_id=1002
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:40.000Z ERROR job failed request_id=1003
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z INFO queue poll complete
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1100
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1101
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1102
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1103
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1104
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:31:50.000Z ERROR job failed request_id=1105
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:00.000Z INFO queue poll complete
+2026-12-08T08:32:00.000Z ERROR job failed request_id=1200
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:00.000Z ERROR job failed request_id=1201
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:00.000Z ERROR job failed request_id=1202
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:10.000Z INFO queue poll complete
+2026-12-08T08:32:10.000Z ERROR job failed request_id=1300
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:10.000Z ERROR job failed request_id=1301
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:10.000Z ERROR job failed request_id=1302
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:10.000Z ERROR job failed request_id=1303
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:10.000Z ERROR job failed request_id=1304
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z INFO queue poll complete
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1400
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1401
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1402
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1403
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1404
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1405
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:20.000Z ERROR job failed request_id=1406
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z INFO queue poll complete
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1500
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1501
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1502
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1503
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1504
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1505
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1506
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1507
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:30.000Z ERROR job failed request_id=1508
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z INFO queue poll complete
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1600
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1601
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1602
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1603
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1604
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1605
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:40.000Z ERROR job failed request_id=1606
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z INFO queue poll complete
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1700
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1701
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1702
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1703
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1704
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1705
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1706
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1707
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:32:50.000Z ERROR job failed request_id=1708
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z INFO queue poll complete
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1800
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1801
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1802
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1803
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1804
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1805
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1806
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1807
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1808
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1809
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:00.000Z ERROR job failed request_id=1810
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z INFO queue poll complete
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1900
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1901
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1902
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1903
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1904
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1905
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1906
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1907
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1908
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1909
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1910
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1911
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:10.000Z ERROR job failed request_id=1912
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z INFO queue poll complete
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2000
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2001
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2002
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2003
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2004
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2005
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2006
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2007
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2008
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:20.000Z ERROR job failed request_id=2009
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z INFO queue poll complete
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2100
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2101
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2102
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2103
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2104
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2105
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2106
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2107
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2108
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2109
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2110
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:30.000Z ERROR job failed request_id=2111
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z INFO queue poll complete
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2200
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2201
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2202
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2203
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2204
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2205
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2206
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2207
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2208
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2209
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2210
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2211
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2212
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:40.000Z ERROR job failed request_id=2213
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z INFO queue poll complete
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2300
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2301
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2302
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2303
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2304
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2305
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2306
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2307
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2308
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2309
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2310
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2311
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2312
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2313
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2314
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:33:50.000Z ERROR job failed request_id=2315
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z INFO queue poll complete
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2400
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2401
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2402
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2403
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2404
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2405
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2406
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2407
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2408
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2409
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2410
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2411
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:00.000Z ERROR job failed request_id=2412
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z INFO queue poll complete
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2500
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2501
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2502
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2503
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2504
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2505
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2506
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2507
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2508
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2509
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2510
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2511
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2512
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2513
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:10.000Z ERROR job failed request_id=2514
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z INFO queue poll complete
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2600
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2601
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2602
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2603
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2604
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2605
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2606
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2607
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2608
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2609
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2610
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2611
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2612
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2613
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2614
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:20.000Z ERROR job failed request_id=2615
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z INFO queue poll complete
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2700
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2701
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2702
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2703
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2704
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2705
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2706
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2707
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2708
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2709
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2710
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2711
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2712
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2713
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2714
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2715
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:30.000Z ERROR job failed request_id=2716
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z INFO queue poll complete
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2800
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2801
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2802
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2803
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2804
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2805
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2806
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2807
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2808
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2809
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2810
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2811
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2812
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:40.000Z ERROR job failed request_id=2813
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z INFO queue poll complete
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2900
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2901
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2902
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2903
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2904
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2905
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2906
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2907
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2908
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2909
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2910
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2911
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2912
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2913
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:34:50.000Z ERROR job failed request_id=2914
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z INFO queue poll complete
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3000
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3001
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3002
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3003
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3004
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3005
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3006
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3007
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3008
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3009
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3010
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3011
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3012
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3013
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3014
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:00.000Z ERROR job failed request_id=3015
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z INFO queue poll complete
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3100
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3101
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3102
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3103
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3104
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3105
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3106
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3107
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3108
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3109
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3110
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3111
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3112
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3113
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3114
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3115
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:10.000Z ERROR job failed request_id=3116
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z INFO queue poll complete
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3200
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3201
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3202
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3203
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3204
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3205
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3206
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3207
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3208
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3209
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3210
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3211
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3212
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:20.000Z ERROR job failed request_id=3213
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z INFO queue poll complete
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3300
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3301
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3302
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3303
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3304
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3305
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3306
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3307
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3308
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3309
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3310
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3311
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3312
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:30.000Z ERROR job failed request_id=3313
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z INFO queue poll complete
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3400
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3401
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3402
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3403
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3404
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3405
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3406
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3407
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3408
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3409
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3410
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3411
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3412
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3413
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:40.000Z ERROR job failed request_id=3414
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z INFO queue poll complete
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3500
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3501
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3502
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3503
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3504
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3505
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3506
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3507
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3508
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3509
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3510
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3511
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3512
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3513
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:35:50.000Z ERROR job failed request_id=3514
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z INFO queue poll complete
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3600
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3601
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3602
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3603
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3604
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3605
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3606
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3607
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3608
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3609
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:00.000Z ERROR job failed request_id=3610
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z INFO queue poll complete
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3700
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3701
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3702
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3703
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3704
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3705
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3706
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3707
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3708
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3709
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:10.000Z ERROR job failed request_id=3710
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z INFO queue poll complete
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3800
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3801
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3802
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3803
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3804
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3805
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3806
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3807
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3808
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3809
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3810
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:20.000Z ERROR job failed request_id=3811
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z INFO queue poll complete
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3900
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3901
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3902
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3903
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3904
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3905
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3906
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3907
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3908
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3909
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3910
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:30.000Z ERROR job failed request_id=3911
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z INFO queue poll complete
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4000
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4001
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4002
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4003
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4004
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4005
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4006
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:40.000Z ERROR job failed request_id=4007
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z INFO queue poll complete
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4100
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4101
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4102
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4103
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4104
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4105
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4106
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:36:50.000Z ERROR job failed request_id=4107
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z INFO queue poll complete
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4200
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4201
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4202
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4203
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4204
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4205
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4206
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:00.000Z ERROR job failed request_id=4207
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z INFO queue poll complete
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4300
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4301
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4302
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4303
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4304
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4305
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4306
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:10.000Z ERROR job failed request_id=4307
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:20.000Z INFO queue poll complete
+2026-12-08T08:37:20.000Z ERROR job failed request_id=4400
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:20.000Z ERROR job failed request_id=4401
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:20.000Z ERROR job failed request_id=4402
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:20.000Z ERROR job failed request_id=4403
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:30.000Z INFO queue poll complete
+2026-12-08T08:37:30.000Z ERROR job failed request_id=4500
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:30.000Z ERROR job failed request_id=4501
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:30.000Z ERROR job failed request_id=4502
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:30.000Z ERROR job failed request_id=4503
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:40.000Z INFO queue poll complete
+2026-12-08T08:37:40.000Z ERROR job failed request_id=4600
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:40.000Z ERROR job failed request_id=4601
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:40.000Z ERROR job failed request_id=4602
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:40.000Z ERROR job failed request_id=4603
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:40.000Z ERROR job failed request_id=4604
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:50.000Z INFO queue poll complete
+2026-12-08T08:37:50.000Z ERROR job failed request_id=4700
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:50.000Z ERROR job failed request_id=4701
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:50.000Z ERROR job failed request_id=4702
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:50.000Z ERROR job failed request_id=4703
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:37:50.000Z ERROR job failed request_id=4704
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:00.000Z INFO queue poll complete
+2026-12-08T08:38:00.000Z ERROR job failed request_id=4800
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:10.000Z INFO queue poll complete
+2026-12-08T08:38:10.000Z ERROR job failed request_id=4900
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:10.000Z ERROR job failed request_id=4901
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:20.000Z INFO queue poll complete
+2026-12-08T08:38:20.000Z ERROR job failed request_id=5000
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:20.000Z ERROR job failed request_id=5001
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:20.000Z ERROR job failed request_id=5002
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:30.000Z INFO queue poll complete
+2026-12-08T08:38:30.000Z ERROR job failed request_id=5100
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:30.000Z ERROR job failed request_id=5101
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:30.000Z ERROR job failed request_id=5102
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:30.000Z ERROR job failed request_id=5103
+Traceback (most recent call last):
+  File "billing.py", line 89, in run
+    return row["amount"]
+KeyError: 'amount'
+2026-12-08T08:38:40.000Z INFO queue poll complete
+2026-12-08T08:38:50.000Z INFO queue poll complete
+2026-12-08T08:39:00.000Z INFO queue poll complete
+2026-12-08T08:39:10.000Z INFO queue poll complete
+2026-12-08T08:39:20.000Z INFO queue poll complete
+2026-12-08T08:39:30.000Z INFO queue poll complete
+2026-12-08T08:39:40.000Z INFO queue poll complete
+2026-12-08T08:39:50.000Z INFO queue poll complete

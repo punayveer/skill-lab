@@ -1,0 +1,480 @@
+2026-12-02 10:14:00 INFO profile-api started
+2026-12-02 10:14:01 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:02 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:03 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:04 ERROR GET /profile HTTP 500
+2026-12-02 10:14:05 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:06 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:07 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:08 ERROR GET /profile HTTP 500
+2026-12-02 10:14:09 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:10 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:11 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:12 ERROR GET /profile HTTP 500
+2026-12-02 10:14:13 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:14 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:15 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:16 ERROR GET /profile HTTP 500
+2026-12-02 10:14:17 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:18 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:19 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:20 ERROR GET /profile HTTP 500
+2026-12-02 10:14:21 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:22 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:23 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:24 ERROR GET /profile HTTP 500
+2026-12-02 10:14:25 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:26 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:27 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:28 ERROR GET /profile HTTP 500
+2026-12-02 10:14:29 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:30 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:31 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:32 ERROR GET /profile HTTP 500
+2026-12-02 10:14:33 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:34 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:35 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:36 ERROR GET /profile HTTP 500
+2026-12-02 10:14:37 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:38 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:39 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:40 ERROR GET /profile HTTP 500
+2026-12-02 10:14:41 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:42 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:43 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:44 ERROR GET /profile HTTP 500
+2026-12-02 10:14:45 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:46 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:47 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:48 ERROR GET /profile HTTP 500
+2026-12-02 10:14:49 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:50 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:51 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:52 ERROR GET /profile HTTP 500
+2026-12-02 10:14:53 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:54 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:55 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:56 ERROR GET /profile HTTP 500
+2026-12-02 10:14:57 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:58 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:14:59 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:00 ERROR GET /profile HTTP 500
+2026-12-02 10:15:01 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:02 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:03 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:04 ERROR GET /profile HTTP 500
+2026-12-02 10:15:05 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:06 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:07 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:08 ERROR GET /profile HTTP 500
+2026-12-02 10:15:09 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:10 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:11 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:12 ERROR GET /profile HTTP 500
+2026-12-02 10:15:13 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:14 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:15 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:16 ERROR GET /profile HTTP 500
+2026-12-02 10:15:17 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:18 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:19 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:20 ERROR GET /profile HTTP 500
+2026-12-02 10:15:21 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:22 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:23 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:24 ERROR GET /profile HTTP 500
+2026-12-02 10:15:25 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:26 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:27 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:28 ERROR GET /profile HTTP 500
+2026-12-02 10:15:29 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:30 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:31 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:32 ERROR GET /profile HTTP 500
+2026-12-02 10:15:33 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:34 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:35 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:36 ERROR GET /profile HTTP 500
+2026-12-02 10:15:37 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:38 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:39 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:40 ERROR GET /profile HTTP 500
+2026-12-02 10:15:41 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:42 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:43 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:44 ERROR GET /profile HTTP 500
+2026-12-02 10:15:45 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:46 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:47 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:48 ERROR GET /profile HTTP 500
+2026-12-02 10:15:49 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:50 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:51 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:52 ERROR GET /profile HTTP 500
+2026-12-02 10:15:53 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:54 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:55 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:56 ERROR GET /profile HTTP 500
+2026-12-02 10:15:57 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:58 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'
+2026-12-02 10:15:59 ERROR profile lookup failed
+Traceback (most recent call last):
+  File "profile.py", line 42, in render
+    return user["email"]
+KeyError: 'email'

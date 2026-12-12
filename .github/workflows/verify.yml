@@ -1,0 +1,21 @@
+name: Verify Signal
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check public/app.js
+      - run: node test.js
+      - run: docker build -t signal:test .
+      - name: Check container
+        run: |
+          docker run -d --name signal -p 127.0.0.1:3000:3000 signal:test
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:3000/status
+          curl --fail http://127.0.0.1:3000/replica > /dev/null
+          docker stop signal

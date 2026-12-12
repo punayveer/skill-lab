@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.zip
+node_modules/
+*.log
+!samples/database.log
+!samples/python.log
+!samples/nginx.log
+!samples/replica.log
+!samples/gateway.log
+!samples/worker.log
+/preview/
+signal-*.json
+*.pem
+*.key
+*.pdf

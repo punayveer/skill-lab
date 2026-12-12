@@ -1,0 +1,16 @@
+*
+!analysis.js
+!server.js
+!public/
+public/*
+!public/index.html
+!public/style.css
+!public/app.js
+!samples/
+samples/*
+!samples/database.log
+!samples/python.log
+!samples/nginx.log
+!samples/replica.log
+!samples/gateway.log
+!samples/worker.log

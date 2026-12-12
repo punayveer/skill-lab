@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal · Incident intelligence</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head><body>
+<header><nav>
+<a class="brand" href="#overview"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6053e8"/><path d="M5 19h6l4-11 6 20 4-12 2 3h4" stroke="white" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>Signal</a>
+<a href="#overview">Overview</a><a href="#evidence">Log explorer</a><a href="#assistant">Assistant</a>
+<span id="status" class="pill">Connecting…</span><button id="theme" aria-label="Toggle light and dark mode" title="Change theme"></button>
+</nav></header>
+<main id="overview">
+<div class="row heading"><div><div class="eyebrow">INCIDENT INTELLIGENCE</div><h1>Incident overview</h1></div>
+<div class="row controls">
+<select id="sample" aria-label="Load sample logs">
+<option value="">Custom logs</option><optgroup label="Database">
+<option value="replica" selected>Postgres · WAL failure</option><option value="database">Payments · DB timeouts</option></optgroup>
+<optgroup label="Python"><option value="python">Profile · Python traceback</option><option value="worker">Billing · Job failures</option></optgroup>
+<optgroup label="Nginx"><option value="nginx">Orders · Nginx 502</option><option value="gateway">Checkout · Nginx 504</option></optgroup></select>
+<button id="edit">View logs</button><button class="primary" id="upload">↑ Import logs</button></div></div>
+<div id="notice" role="status"></div>
+<div id="output" hidden>
+<div class="row summary"><span id="mode" class="pill"></span><span id="source"></span><span id="range"></span>
+<div class="row exports"><button id="json">↓ JSON</button><button id="print">Print / PDF</button></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid">
+<section><div class="row"><h2>Error frequency</h2><span class="hint" id="bucket"></span></div><div id="frequency"></div><div id="readout" aria-live="polite"></div></section>
+<section><h2>Severity distribution</h2><div id="severity"></div></section>
+</div>
+<div class="grid equal">
+<section><h2>Likely root causes</h2><div id="causes"></div></section>
+<section><h2>Next debugging steps</h2><div id="steps"></div></section>
+<section><details open id="timeline"><summary>Incident timeline</summary><div class="hint">First and last occurrences · UTC</div><div id="events"></div></details></section>
+<section><h2>Repeated patterns</h2><div class="hint" id="coverage"></div><div id="bars"></div></section>
+</div>
+<section id="evidence"><div class="row"><h2>Log explorer</h2><input type="search" id="search" placeholder="Search messages, traces or IDs…" aria-label="Search logs">
+<select id="level" aria-label="Severity filter"><option value="">All severities</option><option>critical</option><option>error</option><option>warning</option><option>info</option></select>
+<button id="reset">Reset</button></div>
+<div id="matches" class="hint"></div><div id="groups"></div><button id="more">More groups</button>
+<details id="payload"><summary>Condensed model input</summary><pre id="context"></pre></details>
+</section>
+<section id="assistant"><div class="row"><h2>Incident assistant</h2><span id="engine" class="pill"></span></div>
+<p>Ask about the selected top patterns. Each question is independent. Review evidence before taking action.</p>
+<div id="suggestions" class="row"><button>What is the likely cause?</button><button>When did failures start?</button><button>What should I check next?</button></div>
+<div id="chat" aria-live="polite"></div>
+<form id="ask" class="row"><input id="question" placeholder="Ask about this incident…" maxlength="500" required aria-label="Incident question"><button class="primary" id="send">Ask →</button></form>
+</section>
+<div class="foot" id="foot"></div></div>
+<div id="empty" hidden><h2>No incident selected</h2><p>Choose a sample, drop a file here or paste logs to begin.</p></div>
+</main>
+<dialog id="editor" aria-labelledby="title">
+<div class="row"><h2 id="title">Analyze logs</h2><button id="close" aria-label="Close">✕</button></div>
+<button id="drop">Drop a UTF-8 log file here or browse · 1 MiB limit</button>
+<input type="file" hidden id="file" accept=".log,.txt,text/plain">
+<textarea id="logs" aria-label="Log input" placeholder="Paste application logs here…" spellcheck="false"></textarea>
+<div class="row"><button id="clear">Clear</button><label>Top patterns <input type="number" id="top" min="1" max="30" value="10"></label></div>
+<p id="privacy">Run locally on this server. Review masked evidence before enabling AI. Remove any private data first.</p>
+<label><input type="checkbox" id="ai" disabled> Send masked patterns and assistant questions to OpenAI</label>
+<input type="password" id="token" placeholder="Signal access token" aria-label="Signal access token" autocomplete="off" hidden>
+<div id="error" role="alert"></div><button id="run" class="primary">Analyze incident →</button>
+</dialog>
+</body></html>
