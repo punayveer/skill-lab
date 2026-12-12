@@ -8,8 +8,12 @@ const {history}=require('./history')
 const files={'/':'public/index.html','/app.js':'public/app.js','/style.css':'public/style.css'}
 for(const name of ['database','python','nginx','replica','worker','gateway','auth','outage']) files['/'+name]='samples/'+name+'.log'
 const digest=s=>createHash('sha256').update(s).digest()
+// Render terminates TLS before forwarding to Node. Only trust deployment settings.
+function publicOrigin(){
+  return (process.env.PUBLIC_ORIGIN||process.env.RENDER_EXTERNAL_URL||'').replace(/\/+$/,'')
+}
 function authorize(req){
-  const origin=process.env.PUBLIC_ORIGIN
+  const origin=publicOrigin()
   const secret=process.env.AI_ACCESS_TOKEN
   const loopback=['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
   const local=loopback&&!origin&&(!process.env.HOST||process.env.HOST==='127.0.0.1')&&
@@ -42,7 +46,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='GET'&&req.url==='/status')return json(200,{enabled:auth.enabled,locked:auth.locked,provider:provider().name})
   const ask=req.url==='/ask'
   if(req.method!=='POST'||(!ask&&req.url!=='/analyze'))return fail(404,'Unknown route')
-  const origin=process.env.PUBLIC_ORIGIN||'http://'+req.headers.host
+  const origin=publicOrigin()||'http://'+req.headers.host
   if(req.headers['content-type']!=='application/json'||(req.headers.origin&&req.headers.origin!==origin))return fail(403,'Invalid origin or content type.')
   if(Date.now()-windowStart>=60000){windowStart=Date.now();requests=0;calls=0;clients.clear()}
   const address=req.socket.remoteAddress

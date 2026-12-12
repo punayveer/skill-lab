@@ -78,6 +78,26 @@ test('Ollama adapter never forwards remote provider key',async t=>{
   })
   assert.deepEqual((await model(condense('ERROR').patterns,'why')).ids,[1])
 })
+test('Render HTTPS origin supports same-site analysis and rejects unrelated origins',async t=>{
+  const old={...process.env}
+  delete process.env.PUBLIC_ORIGIN
+  process.env.RENDER_EXTERNAL_URL='https://signal-test.onrender.com/'
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>{
+    server.close()
+    for(const name of ['PUBLIC_ORIGIN','RENDER_EXTERNAL_URL']){
+      if(old[name]===undefined)delete process.env[name]
+      else process.env[name]=old[name]
+    }
+  })
+  const base='http://127.0.0.1:'+server.address().port
+  const post=origin=>fetch(base+'/analyze',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({logs:'ERROR DB timeout'})})
+  assert.equal((await post('https://signal-test.onrender.com')).status,200)
+  assert.equal((await post('https://wrong.example')).status,403)
+  process.env.PUBLIC_ORIGIN='https://custom.example'
+  assert.equal((await post('https://signal-test.onrender.com')).status,403)
+  assert.equal((await post('https://custom.example')).status,200)
+})
 test('health, API metrics, structured errors and per-client limiting',async t=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   t.after(()=>server.close())
