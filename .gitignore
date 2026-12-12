@@ -18,3 +18,4 @@ signal-*.json
 *.pem
 *.key
 *.pdf
+/Submission/

@@ -1,5 +1,19 @@
 # Signal 2.0 · Skill Lab presentation
 
+## One-minute introduction
+
+“Good morning. My project is Signal 2.0, an incident log analyzer for engineers who respond to service failures. A log is a record of what happened inside a program. During an outage, hundreds of repeated messages can hide the first important clue.
+
+Signal takes a text file or pasted logs, masks common secrets, groups similar errors and shows when each problem occurred. It highlights sudden increases and shows which services may be connected. Each proposed cause links back to evidence so an engineer can check it.
+
+The current demonstration uses local rules and needs no paid key. An optional model can review selected patterns when configured. I will show how a single disk-space failure can remain visible even when hundreds of later errors repeat.”
+
+## Before the examiner arrives
+
+1. Extract the source ZIP. Open the folder containing server.js. On Windows, double-click start.cmd and keep the terminal open. If a server is already running, open http://127.0.0.1:3000 directly.
+2. Confirm the title says Incident overview and the sample shows 460 events. Keep the samples folder open in File Explorer.
+3. Keep the submission PDF, browser screenshots and test output available offline. Show [the actual repository](https://github.com/punayveer/skill-lab) for the code criterion. Do not claim a hosted demo until the public link has passed testing.
+
 ## Two-minute demonstration
 
 **0:00–0:20 · Establish impact**
@@ -24,7 +38,7 @@ Select the Python traceback sample, expand the frame and ask what to check next.
 
 **1:45–2:00 · Present verification**
 
-Show Print / PDF and the test summary. “All 26 tests passed. Both grouped and ungrouped local analysis found the expected mechanism in eight known fixtures. Estimated input shrank 98.36%. Live model accuracy remains unmeasured.”
+Show Print / PDF and the test summary. “All 27 tests passed. Both grouped and ungrouped local analysis found the expected mechanism in eight known fixtures. Estimated input shrank 98.36%. Live model accuracy remains unmeasured.”
 
 ## Before and after
 
@@ -36,7 +50,76 @@ Show Print / PDF and the test summary. “All 26 tests passed. Both grouped and 
 | Input | 1 MiB text | 8 MiB bounded mode, JSON Lines projection and multiformat text |
 | Investigation | Search and severity | Service and trace filters, exclusions and SQLite comparison |
 | Providers | OpenAI and local rules | OpenAI, loopback Ollama and local fallback |
-| Verification | 16 tests | 26 tests, four benchmark sizes and Git history checks |
+| Verification | 16 tests | 27 tests, four benchmark sizes and Git history checks |
+
+## Website walkthrough
+
+| Control | What to do and what it means |
+| --- | --- |
+| Overview, Signals, Log explorer, Copilot | Jump between the report, links and bursts, individual logs and questions. |
+| Moon or sun | Change the color theme. The browser remembers the preference. |
+| Sample selector | Choose a known incident. The eight samples cover a pool limit, disk failure, two missing Python fields, an Nginx refusal, an upstream delay, an expired token and a service outage. |
+| View logs | Inspect the current input. Change Top patterns to choose the maximum number of groups in the summary. |
+| Import logs | Drag samples/nginx.log onto the page or browse for it. You can also paste text. Clear empties the editor. Click Analyze incident to replace the report. |
+| Model checkbox | Only available with provider settings. Review masked groups first. A separate access token may be required for hosted AI. Never enter a provider key in the browser. |
+| Metrics | Compare total events, error plus critical count, unique templates and estimated token savings. The small text shows the source and timing. |
+| Comparison | After two analyses, choose an earlier snapshot to see current minus earlier counts. Refreshing starts a new history scope. |
+| Frequency and severity | Select a time interval or severity to filter the explorer. Amber shading marks a detected burst. Color and text identify each severity. |
+| Dependencies | Select a named service or an arrow for evidence. A solid edge is declared in the log. A dashed edge is inferred from timing and a shared ID. |
+| Bursts | Select a highlighted window to review its errors. No result may mean the time span was too short. |
+| Hypotheses and checks | Click an evidence snippet to inspect its group. Tick suggested checks as you verify them. Ticks do not change the service. |
+| Timeline and repeated patterns | Expand or collapse the timeline and Python stack frames. Select a count bar to see repeated messages. Times use UTC. |
+| Explorer | Search for several terms, exclude a word with a leading minus, filter by service or severity, or enable Stack traces. Expand groups, request more records and use Reset to clear filters. |
+| Condensed model input | Review the small set of masked groups that would go to a model. A person must still check for private information. |
+| Copilot | Select a suggested question or type your own. Each answer uses the current summary independently. Read the engine label before interpreting the answer. |
+| JSON and Print / PDF | JSON saves a structured report. In the print dialog choose Save as PDF, then Save. Review exports before sharing them. |
+| Footer | Read the creation time, events per second, server memory and token estimation method. These figures vary by machine. |
+
+## Explain the code from the beginning
+
+The **frontend** is what you see. HTML creates the controls, CSS styles them and JavaScript reacts to clicks. The **backend** is a Node.js program. It receives a request, checks the input, groups the logs and sends a result back as JSON, a text format for named values. The browser draws the charts from those values. One server supplies both halves.
+
+| File | Job |
+| --- | --- |
+| public/index.html | Names the sections, buttons, input fields and report areas. |
+| public/style.css | Controls colors, phone layouts, keyboard focus and the printable view. |
+| public/app.js | Reads uploads, calls the server, draws charts, filters records and exports the report. |
+| server.js | Starts the web server, validates requests, serves approved paths and assembles the result. |
+| analysis.js | Handles timestamps, masking, grouping, ranking, hypotheses and local questions. |
+| signals.js | Reads structured fields, checks time windows and builds service links. |
+| history.js | Keeps recent numeric snapshots in a temporary SQLite database. |
+| provider.js | Contacts an optional model, checks the returned format and verifies evidence IDs. |
+| generate.js and samples/ | Create and store synthetic cases with known failures. |
+| test.js and advanced.test.js | Check expected behavior and error cases automatically. |
+| browser-test.js and verify-site.js | Exercise browser interactions and test a running HTTP service respectively. |
+| benchmark.js and audit-git.js | Measure local analysis and check Git files for common exposed credentials. |
+| package.json and start.cmd | Describe runtime commands and launch the app on Windows. |
+| .env.example and .gitignore | Show settings without credentials and keep local secret files out of Git. |
+| Dockerfile and .dockerignore | Define the runtime container and restrict which files can enter it. |
+| render.yaml and .github/workflows/verify.yml | Describe the hosting service and the automatic GitHub checks. |
+
+### Algorithms without jargon
+
+- An **array** is an ordered list. Signal uses lists for events, groups and chart intervals.
+- A **Map** is like a notebook with one page per label. When a new log has a known label, the program adds one to that page's count. A hash helps it find the page quickly.
+- A **template** replaces changeable parts. For example, request_id=17 and request_id=19 can share request_id=#. Keep the first and last times even when counting them together.
+- **Sorting** arranges items, for example from earliest to latest. **Top K** means keep at most K groups. A critical group gets priority, even if it is rare.
+- A **Set** keeps each value once. It helps count distinct services without counting a service twice.
+- A **window** is a short slice of time. Signal compares a 30-second error count with the average of six earlier slices. Standard deviation measures how much those counts typically differ from the average.
+- A **graph** uses points and connections. Services are points. Arrows show declared or suspected links. Similar timing alone cannot prove what caused an outage.
+- A **rule** checks for a known clue, such as KeyError. A model can suggest a hypothesis from the same evidence. Both can be wrong. Inspect the cited event.
+
+## If something fails
+
+| Symptom | Response |
+| --- | --- |
+| Public page slow or unavailable | A free service may be waking. Wait for the service dashboard to show Live. If unavailable, use the local URL. Introduce it honestly as a local demonstration. |
+| Page opens but analysis fails | Check the public address ends in /health and returns status ok. Return to the exact assigned HTTPS origin. An incorrect PUBLIC_ORIGIN can lead to 403. |
+| Port already in use | Try the existing localhost link first. For a separate instance enter $env:PORT='3001' in PowerShell, then node server.js and open http://127.0.0.1:3001. |
+| A file is rejected | Use a nonempty UTF-8 text file within 8 MiB and 50,000 lines. Each line is limited to 8,192 characters. Choose a supplied sample if needed. |
+| AI unavailable or no key | Use Local rules and Local lookup. Show the labeled fallback. Do not claim that a model generated those results. |
+| Rate limit or service busy | Wait one minute before resubmitting. Avoid repeated clicks. |
+| Network or computer failure | Present the saved incident report, screenshots and test record. Clearly identify them as saved evidence. |
 
 ## Thirty expected viva questions
 

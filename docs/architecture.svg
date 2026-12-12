@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-label="System architecture · request and response">
+<rect width="1040" height="480" rx="18" fill="#f3f5fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#182642">
+<text x="36" y="48" font-size="25" font-weight="700">System architecture · request and response</text>
+<text x="1000" y="47" text-anchor="end" font-size="17" fill="#5149bd">SIGNAL 2.0</text>
+<g transform="translate(36 74)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">Browser</text>
+<text x="188" y="26" font-size="19" font-weight="600">HTML, CSS and JavaScript</text>
+<text x="188" y="49" font-size="16" fill="#40526b">The dashboard reads text and submits JSON to the same server.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 153)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">Node.js API</text>
+<text x="188" y="26" font-size="19" font-weight="600">server.js · POST /analyze and POST /ask</text>
+<text x="188" y="49" font-size="16" fill="#40526b">Size, origin and rate checks protect the request boundary.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 232)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">Analysis</text>
+<text x="188" y="26" font-size="19" font-weight="600">analysis.js and signals.js</text>
+<text x="188" y="49" font-size="16" fill="#40526b">Mask and group messages. Derive severity, time windows and service links.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 311)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">Diagnosis</text>
+<text x="188" y="26" font-size="19" font-weight="600">Local rules or an optional provider through provider.js</text>
+<text x="188" y="49" font-size="16" fill="#40526b">Only selected masked patterns and an optional question go to the configured model.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 390)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#14695c"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">Response</text>
+<text x="188" y="26" font-size="19" font-weight="600">JSON to the browser · numeric snapshots to in-memory SQLite</text>
+<text x="188" y="49" font-size="16" fill="#40526b">The browser draws charts and exports reports. SQLite supplies previous counts.</text>
+</g>
+</g></svg>

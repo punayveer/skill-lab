@@ -6,6 +6,13 @@ Signal groups noisy application logs into an incident report with clickable evid
 
 ![Signal dashboard showing the synthetic checkout outage](docs/dashboard-1440.png)
 
+## Evaluation links
+
+- [Source repository](https://github.com/punayveer/skill-lab) · [GitHub Actions](https://github.com/punayveer/skill-lab/actions)
+- [College report](docs/PROJECT.md) · [Requirements checklist](docs/CHECKLIST.md) · [Guided demo and 30 viva answers](DEMO.md)
+- Public deployment is pending Render account approval and verification. The [Render setup link](https://render.com/deploy?repo=https://github.com/punayveer/skill-lab) starts configuration and is not the live application.
+- Local application after startup: http://127.0.0.1:3000
+
 ## Quick start
 
 Install Node.js 24. Clone the repository or extract the source archive, then run these commands from its root. No package installation is needed.
@@ -89,7 +96,7 @@ Restart Node after configuration. Review a local report first. Enable the provid
 
 Run each separately. The browser harness uses http://127.0.0.1:3011 and displays PASS at the top. Stop it after testing. It uses synthetic data and intercepts download and print controls. The Git scanner requires an initialized repository and Git on PATH. It checks the staged index and reachable historical file versions for sensitive filenames and common credential patterns. Binary data and unconventional secrets need manual review. Regenerate the eight named sample files with node generate.js only when intentionally replacing them.
 
-**26 automated tests passed** on Node 24.21.0. The same offline rules ranked the expected mechanism first in 8/8 ungrouped parsed fixtures and 8/8 grouped fixtures. These synthetic cases target known signatures and are not an independent validation set. No live model accuracy is claimed.
+**27 automated tests passed** on Node 24.21.0. The same offline rules ranked the expected mechanism first in 8/8 ungrouped parsed fixtures and 8/8 grouped fixtures. These synthetic cases target known signatures and are not an independent validation set. No live model accuracy is claimed.
 
 | Fixture | Planted mechanism | Events | Groups | Estimated tokens before → after |
 | --- | --- | ---: | ---: | ---: |
@@ -110,10 +117,10 @@ The [recorded run](docs/benchmark.json) cycles synthetic outage lines, with one 
 
 | Events | Median ms | Events/s | Process RSS MiB |
 | ---: | ---: | ---: | ---: |
-| 100 | 1.32 | 75,867 | 50.3 |
-| 1,000 | 8.02 | 124,632 | 56.1 |
-| 10,000 | 75.98 | 131,612 | 127.5 |
-| 40,000 | 311.28 | 128,503 | 237.7 |
+| 100 | 1.15 | 86,775 | 46.9 |
+| 1,000 | 11.85 | 84,422 | 52.7 |
+| 10,000 | 116.51 | 85,830 | 123.9 |
+| 40,000 | 505.38 | 79,149 | 234.1 |
 
 Dashboard timing includes provider wait when enabled and excludes upload, response serialization and rendering. Heap deltas may be negative after garbage collection.
 
@@ -123,6 +130,16 @@ Dashboard timing includes provider wait when enabled and excludes upload, respon
 - The browser renders text with textContent. Fixed static paths, no-store responses, CSP, exact browser origin checks, payload caps, concurrency limits and rate controls reduce exposure. The history store keeps only numeric summaries, timestamps and hashed random scopes in memory. It returns ten previous summaries per page and retains at most 500 globally. Reloading resets the browser scope. Restarting clears SQLite.
 - Provider prompts isolate untrusted data. Common instruction-smuggling phrases trigger fallback. There are no model tools. Schema and citation checks prevent unknown pattern IDs but cannot establish factual accuracy or eliminate prompt injection. Verify all recommendations.
 - Use a private secret manager for credentials. The blank .env.example documents settings. The Git and Docker ignore rules exclude local secret files and unrelated logs. Do not publish incident exports.
+
+## GitHub-connected Render deployment
+
+The [Blueprint](render.yaml) specifies a single Free Docker web service on main with /health checks and automatic deploys after CI. Docker starts node server.js with Node 24, HOST=0.0.0.0 and Render's PORT. The app uses RENDER_EXTERNAL_URL for HTTPS browser requests. PUBLIC_ORIGIN overrides it for an exact custom origin. There are no third-party npm dependencies. No AI credentials are required.
+
+1. Sign in to Render with GitHub. Use the setup link above and select the workspace for the lab. Connect only punayveer/skill-lab if repository access is requested.
+2. Confirm the plan says Free and that only one web service is listed. Stop if a paid plan or payment details are requested. Approve the free Blueprint in Render.
+3. When the service shows Live, open the HTTPS address displayed on its page. Copy the actual address from Render. Do not guess it from the service name.
+4. Run node verify-site.js followed by a space and the exact HTTPS address. Use a separate browser to test file upload, comparison and both exports. The HTTP verification script sends only synthetic inputs and never requests AI. Running node verify-site.js alone checks localhost.
+5. Test the site before the evaluation. Free instances can sleep after inactivity. See [Render's free plan](https://render.com/docs/free), [Blueprint reference](https://render.com/docs/blueprint-spec) and [environment variables](https://render.com/docs/environment-variables).
 
 ## Docker and online deployment
 

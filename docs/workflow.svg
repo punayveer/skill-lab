@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-label="Incident workflow · checkout outage">
+<rect width="1040" height="480" rx="18" fill="#f3f5fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#182642">
+<text x="36" y="48" font-size="25" font-weight="700">Incident workflow · checkout outage</text>
+<text x="1000" y="47" text-anchor="end" font-size="17" fill="#5149bd">SIGNAL 2.0</text>
+<g transform="translate(36 74)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">01 · Input</text>
+<text x="188" y="26" font-size="19" font-weight="600">Select the checkout outage sample</text>
+<text x="188" y="49" font-size="16" fill="#40526b">The synthetic log contains 460 events across three services.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 153)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">02 · Prepare</text>
+<text x="188" y="26" font-size="19" font-weight="600">Read timestamps, mask secrets and normalize request IDs</text>
+<text x="188" y="49" font-size="16" fill="#40526b">Keep record counts, first and last times, severity and representative evidence.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 232)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">03 · Detect</text>
+<text x="188" y="26" font-size="19" font-weight="600">Inspect 150 errors or critical events and a 90-event burst</text>
+<text x="188" y="49" font-size="16" fill="#40526b">The previous six windows averaged 2.5 events. Trace IDs suggest service links.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 311)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#493fb3"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">04 · Check</text>
+<text x="188" y="26" font-size="19" font-weight="600">Review the payments event and its possible cause</text>
+<text x="188" y="49" font-size="16" fill="#40526b">No healthy upstream is the observed message. Check replica readiness and rollout history.</text>
+<path d="M83 62v13m-5-5 5 5 5-5" fill="none" stroke="#5149bd" stroke-width="2"/></g>
+<g transform="translate(36 390)">
+<rect width="968" height="62" rx="11" fill="#fff" stroke="#d2d9e7"/>
+<rect width="166" height="62" rx="11" fill="#14695c"/>
+<text x="83" y="38" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">05 · Share</text>
+<text x="188" y="26" font-size="19" font-weight="600">Export a report after reviewing sensitive information</text>
+<text x="188" y="49" font-size="16" fill="#40526b">Choose JSON for structured results or Print / PDF for a human-readable report.</text>
+</g>
+</g></svg>

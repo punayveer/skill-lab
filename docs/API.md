@@ -1,6 +1,6 @@
 # Signal 2.0 HTTP API
 
-Run from the repository root. The default origin is http://127.0.0.1:3000. Requests and responses use UTF-8. POST requests require the exact Content-Type application/json. Browser requests must match the configured PUBLIC_ORIGIN or the local HTTP host. No cross-origin access is enabled.
+Run from the repository root. The default origin is http://127.0.0.1:3000. Requests and responses use UTF-8. POST requests require the exact Content-Type application/json. Browser requests must match the configured PUBLIC_ORIGIN, otherwise the Render-provided RENDER_EXTERNAL_URL, otherwise the local HTTP host. No cross-origin access is enabled.
 
 | Route | Purpose |
 | --- | --- |
