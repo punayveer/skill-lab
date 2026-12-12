@@ -10,7 +10,8 @@ Signal groups noisy application logs into an incident report with clickable evid
 
 - [Source repository](https://github.com/punayveer/skill-lab) · [GitHub Actions](https://github.com/punayveer/skill-lab/actions)
 - [College report](docs/PROJECT.md) · [Requirements checklist](docs/CHECKLIST.md) · [Guided demo and 30 viva answers](DEMO.md)
-- Public deployment is pending Render account approval and verification. The [Render setup link](https://render.com/deploy?repo=https://github.com/punayveer/skill-lab) starts configuration and is not the live application.
+- **Live demo** · [https://skill-lab-tl4g.onrender.com/](https://skill-lab-tl4g.onrender.com/) · [Health check](https://skill-lab-tl4g.onrender.com/health)
+- Public verification passed on 12 December 2026 for all eight synthetic incidents and browser checks at 1,440 and 390 pixels. The deployment uses local rules and lookup. Use synthetic logs only.
 - Local application after startup: http://127.0.0.1:3000
 
 ## Quick start
@@ -135,11 +136,13 @@ Dashboard timing includes provider wait when enabled and excludes upload, respon
 
 The [Blueprint](render.yaml) specifies a single Free Docker web service on main with /health checks and automatic deploys after CI. Docker starts node server.js with Node 24, HOST=0.0.0.0 and Render's PORT. The app uses RENDER_EXTERNAL_URL for HTTPS browser requests. PUBLIC_ORIGIN overrides it for an exact custom origin. There are no third-party npm dependencies. No AI credentials are required.
 
-1. Sign in to Render with GitHub. Use the setup link above and select the workspace for the lab. Connect only punayveer/skill-lab if repository access is requested.
-2. Confirm the plan says Free and that only one web service is listed. Stop if a paid plan or payment details are requested. Approve the free Blueprint in Render.
-3. When the service shows Live, open the HTTPS address displayed on its page. Copy the actual address from Render. Do not guess it from the service name.
-4. Run node verify-site.js followed by a space and the exact HTTPS address. Use a separate browser to test file upload, comparison and both exports. The HTTP verification script sends only synthetic inputs and never requests AI. Running node verify-site.js alone checks localhost.
-5. Test the site before the evaluation. Free instances can sleep after inactivity. See [Render's free plan](https://render.com/docs/free), [Blueprint reference](https://render.com/docs/blueprint-spec) and [environment variables](https://render.com/docs/environment-variables).
+Verify the live deployment from the project folder with the existing test script.
+
+    node verify-site.js https://skill-lab-tl4g.onrender.com/
+
+This sends synthetic inputs over HTTPS and does not request paid AI. Running the script without an address checks localhost instead.
+
+For a separate deployment, use the [Render setup link](https://render.com/deploy?repo=https://github.com/punayveer/skill-lab) and review the plan before approving. The existing live demo requires no setup. Free instances can sleep after inactivity. See [Render's free plan](https://render.com/docs/free), [Blueprint reference](https://render.com/docs/blueprint-spec) and [environment variables](https://render.com/docs/environment-variables).
 
 ## Docker and online deployment
 
@@ -150,4 +153,4 @@ The [Blueprint](render.yaml) specifies a single Free Docker web service on main 
 2. In a Docker-capable web service connect the repository using the root Dockerfile. Review the pricing plan before creating resources. Static GitHub Pages cannot run this API.
 3. Set HOST=0.0.0.0, use the assigned PORT and set PUBLIC_ORIGIN to the exact browser HTTPS origin without a trailing slash. Set the health path to /health. Start in local mode with synthetic samples.
 4. For hosted AI add a separate AI_ACCESS_TOKEN of at least 24 random characters and the provider settings as secrets. The token gates AI calls only. Put the entire service behind HTTPS and authenticated access before handling real logs. Add per-user quotas, disable proxy body and authorization logging, and configure spending limits.
-5. Verify /health, analyze a sample and check the report engine. Never deploy the browser test harness. Container builds, live model behavior and hosted deployments require their own verification.
+5. Verify /health, analyze a sample and check the report engine. Never deploy the browser test harness. After redeploying, rerun the site checks. Live model behavior requires separate verification.

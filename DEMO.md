@@ -1,5 +1,7 @@
 # Signal 2.0 · Skill Lab presentation
 
+**Live demonstration** · [https://skill-lab-tl4g.onrender.com/](https://skill-lab-tl4g.onrender.com/)
+
 ## One-minute introduction
 
 “Good morning. My project is Signal 2.0, an incident log analyzer for engineers who respond to service failures. A log is a record of what happened inside a program. During an outage, hundreds of repeated messages can hide the first important clue.
@@ -10,9 +12,9 @@ The current demonstration uses local rules and needs no paid key. An optional mo
 
 ## Before the examiner arrives
 
-1. Extract the source ZIP. Open the folder containing server.js. On Windows, double-click start.cmd and keep the terminal open. If a server is already running, open http://127.0.0.1:3000 directly.
+1. Open [Signal on Render](https://skill-lab-tl4g.onrender.com/) before the session. For a backup, extract the source ZIP and double-click start.cmd on Windows with Node.js 24 installed.
 2. Confirm the title says Incident overview and the sample shows 460 events. Keep the samples folder open in File Explorer.
-3. Keep the submission PDF, browser screenshots and test output available offline. Show [the actual repository](https://github.com/punayveer/skill-lab) for the code criterion. Do not claim a hosted demo until the public link has passed testing.
+3. Keep the submission PDF, browser screenshots and test output available offline. Show [the actual repository](https://github.com/punayveer/skill-lab) for the code criterion. If the public site is unavailable, open http://127.0.0.1:3000 on the lab computer and explain that the backup is local.
 
 ## Two-minute demonstration
 
@@ -114,7 +116,7 @@ The **frontend** is what you see. HTML creates the controls, CSS styles them and
 | Symptom | Response |
 | --- | --- |
 | Public page slow or unavailable | A free service may be waking. Wait for the service dashboard to show Live. If unavailable, use the local URL. Introduce it honestly as a local demonstration. |
-| Page opens but analysis fails | Check the public address ends in /health and returns status ok. Return to the exact assigned HTTPS origin. An incorrect PUBLIC_ORIGIN can lead to 403. |
+| Page opens but analysis fails | Open the [health check](https://skill-lab-tl4g.onrender.com/health) and look for status ok. Return to the exact assigned HTTPS origin. An incorrect PUBLIC_ORIGIN can lead to 403. |
 | Port already in use | Try the existing localhost link first. For a separate instance enter $env:PORT='3001' in PowerShell, then node server.js and open http://127.0.0.1:3001. |
 | A file is rejected | Use a nonempty UTF-8 text file within 8 MiB and 50,000 lines. Each line is limited to 8,192 characters. Choose a supplied sample if needed. |
 | AI unavailable or no key | Use Local rules and Local lookup. Show the labeled fallback. Do not claim that a model generated those results. |
@@ -160,7 +162,7 @@ The **frontend** is what you see. HTML creates the controls, CSS styles them and
 
 | Area | Evidence to show |
 | --- | --- |
-| Working code · 25 | Running URL, sample upload, report, passing tests and verified public GitHub URL after publication |
+| Working code · 25 | Running URL, sample upload, report, passing tests and public GitHub repository and Render demo |
 | Engineering decisions · 25 | Node choice, dependency-free charts, bounded payloads and cost trade-offs |
 | Logical thinking · 25 | Trace grouping, rare-event experiment, severity versus confidence, test failures caught during development |
 | Security and safety · 25 | .env.example, .gitignore, masking tests, opt-in model boundary, fallback and hosted access controls |

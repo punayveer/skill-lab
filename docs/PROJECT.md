@@ -4,7 +4,9 @@ Undergraduate Skill Lab | Project report | 12 December 2026
 
 [GitHub repository](https://github.com/punayveer/skill-lab) · [Automated checks](https://github.com/punayveer/skill-lab/actions)
 
-Public website status — awaiting Render authorization and public verification. The local address http://127.0.0.1:3000 works only on a machine running the server.
+**Live website** · [https://skill-lab-tl4g.onrender.com/](https://skill-lab-tl4g.onrender.com/)
+
+Open the public link in a browser without installing Node.js. For an offline demo, launch the server and open http://127.0.0.1:3000 on that computer.
 
 ## Abstract
 
@@ -69,6 +71,14 @@ The default synthetic checkout incident contains 460 events. Signal counts 150 e
 
 ## Testing and results
 
+### Public deployment on Render
+
+On 12 December 2026, node verify-site.js https://skill-lab-tl4g.onrender.com/ passed over HTTPS. The hosted service returned the expected first-ranked diagnosis for all eight synthetic incidents. The script also verified dashboard assets, health, severity totals, token estimates, the 90-event burst, service correlation, history, local copilot answers, duplicate grouping, masking and invalid input handling.
+
+Headless Edge tested the public dashboard at 1,440 and 390 pixels. Both runs passed, including sample switching, comparison, search, severity filters, simulated file drop, masked JSON export and the print control. A separate PDF capture saved the public incident report. The narrow viewport simulated a phone. No live AI provider was configured.
+
+### Local tests and benchmark
+
 All 27 Node tests passed on Node 24.21.0. Headless Edge checks passed at requested widths of 1,440 and 390 pixels. Browser checks covered the graph, burst, comparisons, filtering, local answers, Python evidence, simulated file drop, redacted export and print control. A separate browser run produced a real incident PDF. HTTP tests verified the eight sample endpoints, custom duplicate records, validation, masking, history, offline answers and a 30,000-event batch. The second server was a local production-mode simulation using a different port and an HTTPS Origin header. It did not test external TLS.
 
 | Input events | Median processing time | Events per second | Process RSS |
@@ -92,7 +102,7 @@ Grouping reduces repetition, evidence links support review and local rules keep 
 
 ## Conclusion
 
-Signal demonstrates how preprocessing can preserve a rare diagnostic clue while reducing repeated input. The eight supplied incidents demonstrate the local method. Live model validation and an independently accessible public deployment remain separate acceptance steps.
+Signal demonstrates how preprocessing can preserve a rare diagnostic clue while reducing repeated input. The eight supplied incidents demonstrate the local method. The public Render deployment passed the HTTP and browser checks using local rules. Live model validation remains outside these results.
 
 ## References
 
