@@ -20,6 +20,10 @@ jobs:
       - name: Check container
         run: |
           docker run -d --name signal -p 127.0.0.1:3000:3000 signal:test
-          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:3000/status
-          curl --fail http://127.0.0.1:3000/replica > /dev/null
-          docker stop signal
+          trap 'docker rm -f signal' EXIT
+          trap 'docker logs signal' ERR
+          # Docker can reset connections before Node starts listening.
+          curl --fail --silent --show-error --max-time 3 --retry 15 \
+            --retry-all-errors --retry-delay 1 --retry-max-time 30 \
+            http://127.0.0.1:3000/status
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:3000/replica > /dev/null
