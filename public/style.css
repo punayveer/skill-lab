@@ -121,3 +121,25 @@ textarea{width:100%;height:240px;resize:vertical;white-space:pre;overflow:auto}
   .eyebrow{display:none}.summary{margin:6px 0}.grid,.metrics{margin-bottom:8px}
   .equal section{break-inside:avoid}.bar{width:100%}
 }
+.skip{position:absolute;top:-80px;padding:12px;background:var(--panel);z-index:2}.skip:focus{top:0}
+@media(max-width:760px){nav:after{content:'';order:2;width:100%;height:0}nav a:not(.brand){font-size:12px}nav{row-gap:4px!important}}
+#summaryLine{background:var(--soft);border:1px solid var(--line);padding:10px 15px;margin-bottom:16px;border-radius:12px;color:var(--ink);font-weight:550}
+#compare{margin-left:auto;font-size:13px;padding:6px 10px}
+#delta:not(:empty){width:100%;color:var(--accent)}
+#impact:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px}
+#graph p,#bursts p{margin:13px 0 0}
+.edge{display:grid;grid-template-columns:minmax(0,1fr) minmax(106px,1fr) minmax(0,1fr);align-items:center;margin:13px 0}
+.edge button{font-size:13px;color:var(--accent);background:var(--soft);overflow-wrap:anywhere;padding:7px}
+.edge .arrow{position:relative;color:var(--sub);font-size:12px;border:none;background:none;border-radius:0;border-bottom:2px solid var(--accent);margin:0 8px;padding:1px 0 5px}
+.edge.inferred .arrow{border-bottom-style:dashed}
+.arrow:after{content:"";position:absolute;bottom:-5px;right:0;border:4px solid transparent;border-left:7px solid var(--accent);border-right:0}
+.burst{display:block;text-align:left;width:100%;margin-top:14px}
+.burst div{color:var(--sub);font-size:13px;margin-top:4px}
+.burst progress::-webkit-progress-value{background:var(--warning)}
+#evidence label{color:var(--sub);font-size:13px}
+#notice:not(:empty){padding:9px;border-left:3px solid var(--accent);background:var(--soft);color:var(--ink)}
+#output[aria-busy=true]{opacity:.55;pointer-events:none}
+#source,#range,.meta,.hint{font-variant-numeric:tabular-nums}
+#graph .edge button:hover{color:var(--ink)}
+@media(max-width:760px){nav{flex-wrap:wrap;gap:10px;padding:10px 0}nav a:not(.brand){order:3}#compare{margin:0}#summaryLine{font-size:13px}.edge button{padding:6px 2px;font-size:12px}.edge .arrow{font-size:11px}#severity{gap:4%}}
+@media print{#compare,#delta,#graph p,#bursts p{display:none}.edge,.burst{break-inside:avoid;margin:6px 0}#summaryLine{margin:6px 0}.equal section{break-inside:auto}}

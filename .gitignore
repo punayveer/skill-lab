@@ -10,6 +10,9 @@ node_modules/
 !samples/replica.log
 !samples/gateway.log
 !samples/worker.log
+!samples/auth.log
+!samples/outage.log
+*.sqlite*
 /preview/
 signal-*.json
 *.pem

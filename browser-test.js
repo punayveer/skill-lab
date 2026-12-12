@@ -4,6 +4,11 @@ const fs=require('node:fs')
 const http=require('node:http')
 const html=fs.readFileSync('public/index.html','utf8').replace('</head>','<script defer src="/smoke.js"></script></head>')
 const harness=http.createServer((req,res)=>{
+  if(req.url==='/mobile'){
+    res.setHeader('Content-Type','text/html')
+    return res.end('<body style="margin:0"><iframe width="390" height="4800" frameborder="0" src="/view"></iframe></body>')
+  }
+  if(req.url==='/view'){res.setHeader('Content-Type','text/html');return res.end(fs.readFileSync('public/index.html'))}
   if(req.url==='/'){res.setHeader('Content-Type','text/html');return res.end(html)}
   if(req.url==='/smoke.js'){
     res.setHeader('Content-Type','text/javascript')
@@ -25,7 +30,18 @@ async function smoke(){
     throw Error(msg+' '+el('notice').textContent+el('error').textContent)
   }
   try{
-    await wait(()=>el('causes').textContent.includes('Disk capacity exhausted'),'default report')
+    await wait(()=>el('causes').textContent.includes('No healthy backend replicas'),'default outage')
+    check(el('graph').querySelectorAll('.edge').length===3,'service graph')
+    document.querySelector('.edge button').click()
+    check(el('matches').textContent.includes('360 events'),'service drilldown')
+    document.querySelector('.burst').click()
+    check(el('matches').textContent.includes('90 events'),'burst drilldown')
+    el('sample').value='replica'
+    await el('sample').onchange()
+    el('compare').value='0'
+    el('compare').onchange()
+    check(el('delta').textContent.includes('errors +153'),'incident comparison')
+    check(el('causes').textContent.includes('Disk capacity exhausted'),'disk report')
     check(document.documentElement.scrollWidth<=innerWidth,'responsive layout')
     el('theme').click()
     el('theme').click()

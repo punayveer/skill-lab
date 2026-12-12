@@ -1,6 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY analysis.js server.js ./
+COPY analysis.js server.js signals.js provider.js history.js ./
 COPY public public
 COPY samples samples
 USER node

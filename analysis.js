@@ -1,3 +1,4 @@
+const {parseLine}=require('./signals')
 const stamp = /\d{4}[-/]\d\d[-/]\d\d[T ]\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?|\d\d\/[A-Za-z]{3}\/\d{4}:\d\d:\d\d:\d\d(?: [+-]\d{4})?/
 function timestamp(s){
   if(!s) return null
@@ -8,6 +9,9 @@ function timestamp(s){
 }
 function redact(s){
   return s.replace(/(?:authorization|cookie)["']?\s*[:=].*/ig,'[private header]')
+    .replace(/\b(?:xox[baprs]-[\w-]+|AIza[\w-]{30,}|(?:sk|rk)_(?:live|test)_[\w-]+)\b/g,'[hidden]')
+    .replace(/\b(?:phone|mobile|full[_-]?name|username|address|ssn|dob)["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^,;\n]+)/ig,'[personal field]')
+    .replace(/\b(?:\d[ -]?){12,18}\d\b|\b\d{3}-\d{2}-\d{4}\b|(?:[\da-f]{1,4}:){3,7}[\da-f:]+/ig,'[hidden]')
     .replace(/(\/\/)[^\s/@]+:[^\s/@]*@/g,'$1[hidden]@')
     .replace(/((?:password|passwd|pwd|secret|api[ _-]?key|token|session[_-]?id|access[_-]?key)["']?\s*[:=]\s*)(?:(?:Bearer|Basic)\s+\S+|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?|[^\s,;&]+)/ig,'$1[hidden]')
     .replace(/\b(?:Bearer|Basic)\s+\S+|sk-[\w-]+|gh[pousr]_\w+|github_pat_\w+|AKIA[A-Z0-9]{16}|eyJ[\w-]+\.[\w-]+\.[\w-]+|[\w.+-]{1,254}@[\w.-]+|\b(?:\d{1,3}\.){3}\d{1,3}\b/ig,'[hidden]')
@@ -24,11 +28,12 @@ function normalize(s){
     .replace(/\b((?:request|trace|user)[_-]?id)[=:]\s*[\w-]+/ig,'$1=#')
     .replace(/\b\d+\b/g,n=>/^[1-5]\d\d$/.test(n)?n:'#').replace(/\s+/g,' ').trim()
 }
-function condense(raw,top=10){
-  if(typeof raw!=='string'||!raw.trim()||raw.includes('\0')||Buffer.byteLength(raw)>1048576) throw Error('Use non-empty text up to 1 MiB.')
+function condense(raw,top=10,large=false){
+  const limit=large?8:1
+  if(typeof raw!=='string'||!raw.trim()||/[\x00-\x08\x0e-\x1a]/.test(raw)||Buffer.byteLength(raw)>limit*1048576) throw Error('Use non-empty text up to '+limit+' MiB.')
   if(/-----BEGIN [A-Z ]*PRIVATE KEY-----/i.test(raw))throw Error('Remove private key blocks before analysis.')
   if(!Number.isInteger(top)||top<1||top>30) throw Error('Choose 1–30 patterns.')
-  const lines=raw.split(/\r?\n/)
+  const lines=raw.split(/\r?\n/,50001)
   if(lines.length>50000) throw Error('Maximum 50,000 lines.')
   const groups=new Map(), records=[]
   const levels={critical:0,error:0,warning:0,info:0}
@@ -53,26 +58,37 @@ function condense(raw,top=10){
     if(time && (!g.first||time<g.first)) g.first=time
     if(time && (!g.last||time>g.last)) g.last=time
   }
-  for(const line of lines){
-    if(line.length>8192) throw Error('Maximum 8192 characters per line.')
-    if(!line.trim()) continue
+  for(const input of lines){
+    if(input.length>8192) throw Error('Maximum 8192 characters per line.')
+    if(!input.trim()) continue
+    const {line,stack}=parseLine(input)
     const match=line.match(stamp)?.[0]
-    if(current&&!match&&(/^\s+|^Caused by:/.test(line)||(/^Traceback/.test(line)&&!current.trace&&/error|failed/i.test(current.msg))||
+    if(current&&!match&&!stack&&(/^\s+|^Caused by:/.test(line)||(/^Traceback/.test(line)&&!current.trace&&/error|failed/i.test(current.msg))||
        (/^\w+(Error|Exception):/.test(line)&&/Traceback/.test(current.msg+current.trace)))){
       current.trace=(current.trace+'\n'+redact(line)).slice(-2048)
       continue
     }
     flush()
-    current={time:timestamp(match),msg:redact(line).replace(match||'', '').replace(/\[\]/,'').trim()||'(empty event)',trace:''}
+    current={time:timestamp(match),msg:redact(line.replace(match||'', '')).replace(/\[\]/,'').trim()||'(empty event)',trace:stack?'\n'+redact(String(stack)).slice(-2048):''}
   }
   flush()
-  const patterns=[...groups.values()].sort((a,b)=>b.count-a.count).slice(0,top)
+  const sorted=[...groups.values()].sort((a,b)=>b.count-a.count)
+  const patterns=sorted.slice(0,top)
+  // Reserve capacity for critical groups and a direct signature, then restore frequency order.
+  const priority=sorted.filter(g=>g.level==='critical')
+  const direct=sorted.find(g=>g.level!=='info'&&rules.some(([re,,,rank])=>!rank&&re.test(g.message+' '+(g.trace||''))))
+  if(direct)priority.push(direct)
+  const chosen=[...new Set([...priority,...patterns])].slice(0,top)
+  const rescued=chosen.filter(g=>!patterns.includes(g)).map(g=>g.id)
+  patterns.splice(0,patterns.length,...chosen.sort((a,b)=>b.count-a.count))
   const tokens=s=>Math.ceil(s.length/4)
   const rawTokens=tokens(raw), compact=tokens(JSON.stringify(patterns))
-  return {lines:lines.length,events,errors,levels,records,unique:groups.size,patterns,raw:rawTokens,compact,
+  return {lines:lines.length,events,errors,levels,records,unique:groups.size,patterns,rescued,raw:rawTokens,compact,
     ratio:rawTokens/compact,savings:100*(1-compact/rawTokens)}
 }
 const rules=[
+ [/expired (?:signing )?(?:token|certificate)|token expired/i,'Expired authentication credential','Check the credential expiry and compare issuer and verifier clocks.'],
+ [/no healthy upstream|no available replicas/i,'No healthy backend replicas','Inspect readiness checks, available replicas and the most recent rollout.'],
  [/pool.*(exhaust|limit|full)|too many connections/i,'Database connection pool exhausted','Compare active connections with the pool limit and check for unreleased sessions.'],
  [/KeyError:/i,'Missing dictionary key','Compare the failing field with the incoming payload and schema.'],
  [/connection refused|ECONNREFUSED/i,'Upstream connection refused','Verify the upstream process is listening on the configured host and port.'],
@@ -117,7 +133,7 @@ function explain(report,patterns){
 function lookup(question,patterns){
   const {hypotheses,steps}=local(patterns)
   const cite=g=>'P'+g.id+' · '+g.count+'× '+g.message
-  if(/next|check|debug|fix|steps/i.test(question))return steps.join('\n')
+  if(/next|check|debug|fix|steps/i.test(question))return steps.map((s,i)=>hypotheses[i]?"P"+hypotheses[i].id+" - "+s:s).join('\n')
   if(/when|first|start|time\b/i.test(question)){
     const g=patterns.filter(g=>g.first&&g.level!=='info').sort((a,b)=>a.first.localeCompare(b.first))[0]
     return g?'First selected warning or failure at '+g.first+' — '+cite(g):'No dated warning or failure in the selected groups.'

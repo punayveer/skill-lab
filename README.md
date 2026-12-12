@@ -1,105 +1,136 @@
-# Signal Incident Intelligence
+# Signal 2.0 · Incident Intelligence
 
-Signal helps an on-call engineer move from repeated application logs to an evidence-backed incident report. Paste logs, drop one text file or choose one of six synthetic incidents. Inspect the severity chart, jump from an error spike to its underlying events, review likely causes, and export a report.
+Signal groups noisy application logs into an incident report with clickable evidence, anomaly windows and ranked hypotheses. Engineers can investigate locally or opt into an OpenAI or Ollama model. All eight sample incidents work without a model.
 
-**Quick links** · [Two-minute demonstration and 20 viva answers](DEMO.md) · [Analysis pipeline](analysis.js) · [HTTP and model boundary](server.js) · [Automated tests](test.js)
+[Competition demo and viva](DEMO.md) · [API reference](docs/API.md) · [Measured results](docs/benchmark.json) · [Mobile screenshot](docs/dashboard-390.png)
 
-## Features
+![Signal dashboard showing the synthetic checkout outage](docs/dashboard-1440.png)
 
-- **Incident triage** — group repeated failures, compare first and last occurrences, and drill into severity, frequency, timeline and pattern charts.
-- **Evidence review** — search masked logs, filter by severity and inspect stack traces behind ranked hypotheses.
-- **Local and optional AI analysis** — start with deterministic rules, inspect the condensed input and opt into OpenAI analysis or incident questions.
-- **Reporting** — compare estimated input sizes and server time, export structured JSON or print a PDF from the browser.
+## Quick start
 
-## Technology stack
+Install Node.js 24. Clone the repository or extract the source archive, then run these commands from its root. No package installation is needed.
 
-| Layer | Technologies |
+    node --test test.js advanced.test.js
+    node --env-file-if-exists=.env server.js
+
+Open http://127.0.0.1:3000. Windows users can double-click start.cmd for the default port. Stop the server with Ctrl+C. For a second instance in PowerShell set $env:PORT='3001' before launching Node and use http://127.0.0.1:3001.
+
+## Investigate a failure
+
+1. Start with **Checkout · Service outage**. The report counts 150 errors or critical events across three named services. Select the amber spike in the frequency chart or the 90-event burst card. Chart buckets and sliding windows use different intervals.
+2. Inspect the dependency arrows. A solid line comes from an explicit upstream field. A dashed line links successive services sharing a trace ID. Click the service name to filter events or the arrow to inspect a supporting group.
+3. Select **Postgres · WAL failure**. Use the comparison selector to see the difference from the checkout sample. Open **View logs**, set Top patterns to 1 and analyze. The rare critical disk error survives compression.
+4. Use **Import logs** to drop, browse or paste UTF-8 text. The dashboard accepts up to 8 MiB, 50,000 lines and 8,192 characters per line. Search up to 12 space-separated terms with minus-prefixed exclusions, combine service and severity filters, or restrict results to stack traces. Reset clears drill-down filters.
+5. Check the masked evidence and **Condensed model input**. Use the copilot for first occurrence, common symptoms, causes and checks. Local lookup is deterministic. Questions are independent and use the current incident's selected patterns.
+6. Export JSON or print to PDF. The JSON omits previous incidents and the full event list. Print omits the raw editor, explorer, copilot and comparison. Reports still contain representative evidence. Review before sharing.
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+  UI[Browser and SVG dashboard] --> API[Node HTTP API]
+  API --> Parse[Validate, parse and mask]
+  Parse --> Group[Map of normalized patterns]
+  Parse --> Stats[Window detection and trace correlation]
+  Group --> K[Evidence-preserving top K]
+  K --> Rules[Local rules]
+  K -->|opt in| AI[OpenAI or Ollama]
+  AI --> Check[Validate JSON and pattern IDs]
+  Check -->|failure| Rules
+  Check --> Report[Report]
+  Rules --> Report
+  Stats --> Report
+  Report --> UI
+  Report -->|counts only| DB[(In-memory SQLite)]
+  DB -->|previous counts| UI
+~~~
+
+| Module | Responsibility |
 | --- | --- |
-| Dashboard | HTML, CSS, JavaScript and interactive SVG |
-| Server | Node.js 24 with built-in HTTP, crypto and fetch |
-| Analysis | JavaScript Map, regular expressions and optional OpenAI Chat Completions |
-| Verification and packaging | Node test runner, browser smoke tests, GitHub Actions and Docker |
+| [server.js](server.js) | Bounded HTTP requests, access controls, metrics and orchestration |
+| [analysis.js](analysis.js) | Masking, multiline records, template grouping, local diagnosis and lookup |
+| [signals.js](signals.js) | JSON field projection, dependency evidence, sliding windows and impact counts |
+| [history.js](history.js) | Prepared SQLite statements and per-page comparison history |
+| [provider.js](provider.js) | Fixed provider destinations, prompts, timeouts and output validation |
+| [public](public) | HTML, CSS, JavaScript, responsive SVG charts, keyboard controls and print styles |
 
-## Installation
+Node.js keeps the tooling small for a timed lab. Browser APIs replace chart and UI dependencies. The cost is more manual interaction and accessibility testing. Synchronous parsing is suitable for bounded classroom examples. Sustained concurrent ingestion would need workers, queues, incremental reads and backpressure.
 
-Install Node.js 24. Clone this repository or download and extract its source archive. Open a terminal in the project root. Local analysis works offline without third-party packages, a database or an API key.
+## Algorithms and interpretation
 
-    node test.js
-    node --env-file-if-exists=.env server.js
+- **Parsing** supports ISO timestamps, Nginx access and error dates, common Python and indented frames, key-value text and newline-delimited JSON. Common structured fields include timestamp, time, ts, level, message, service, upstream, status, trace_id and stack. Epoch seconds and milliseconds are recognized in JSON. Unzoned times assume UTC. Unrecognized text remains searchable. Undated events are excluded from timed analysis.
+- **Clustering** uses severity plus a normalized template. Replace volatile identifiers, UUIDs and many numeric values. Keep a representative masked event, bounded stack tail, count and earliest/latest known times. This heuristic can merge unrelated errors and split equivalent messages.
+- **Selection** defaults to ten patterns and supports 1–30. Critical groups get first claim on capacity, followed by one direct diagnostic match and frequent groups. Selected groups are displayed by count. If critical groups alone exceed K, some are omitted. The explorer retains all bounded events. Hypotheses use this selected context.
+- **Anomalies** examine occupied error ticks every ten seconds. Compare a trailing 30-second count against six prior disjoint 30-second windows. Require 200 seconds of tick separation from the first observation. Flag counts strictly above max(5, mean + 3 × max(1, population standard deviation)). Keep the higher count across overlapping candidates and show up to twelve. Silence is treated as zero. Sparse collection, short incidents and changing traffic can mislead this heuristic.
+- **Relationships** use explicit service and upstream labels or a shared trace/request ID with a positive gap of at most 30 seconds. Return the 16 most frequent edges. Reused IDs and concurrency can mislead inference. Impact is the number of named emitting services with error or critical events. Customer counts and lost revenue cannot be established from these logs.
+- **Confidence** is qualitative. High means a direct mechanism signature, medium means plausible but ambiguous symptoms and low means insufficient evidence. Severity comes from the associated record. Prioritized checks guide verification. A matching signature cannot establish the ultimate trigger.
+- **Complexity** for B input characters, n parsed events, k templates and e distinct edges is expected O(B + k log k + n log n + e log e) with bounded lines, typical regex behavior and expected constant-time Map operations. Chronological sorting enables out-of-order input. Window counting visits a constant number of ticks per occupied bucket. Memory is O(B + n + k + e). The input and masked output coexist in memory. This is bounded batch processing, not streaming.
 
-Open http://127.0.0.1:3000. Windows users can also launch start.cmd for the default port. Refresh if the browser opens before the server starts. Use Ctrl+C in the server terminal to stop it. If another process owns port 3000, use a new PowerShell terminal.
+## Optional model setup
 
-    $env:PORT='3001'
-    node --env-file-if-exists=.env server.js
-
-Open http://127.0.0.1:3001. An existing server must be restarted or a new port used for changes to backend code or environment variables.
-
-## Investigate an incident
-
-1. The default Postgres sample loads using local rules. **View logs** opens the input and top-N settings. **Import logs** accepts paste, browse or drop. Dropping one file on the dashboard also opens the editor. Use UTF-8 text, up to 1 MiB, 50,000 lines and 8,192 characters per line.
-2. Select a frequency interval, severity, timeline event, evidence snippet or repeated pattern. The explorer filters matching records. Reset filters before starting an unrelated search. Search checks masked text, timestamps and pattern IDs. Expand groups to inspect pages of 50 events.
-3. The report retains the most frequent 1–30 groups, default 10. All parsed events still contribute to the metrics and explorer. The timeline shows first and last observations for the selected patterns in UTC. Undated events remain in the explorer and severity distribution.
-4. **Incident assistant** uses the same selected patterns. Local lookup handles common questions and keyword matching. Only a response explicitly labeled **Live OpenAI** came from the provider. Assistant calls are independent. Switching samples returns to local mode.
-5. **JSON** exports the report including masked representative evidence, excluding the full searchable record set. **Print / PDF** uses the browser print dialog and omits the raw input, chat, explorer and controls. Treat every export as potentially sensitive.
-
-## Optional live analysis
-
-In PowerShell, if no local file exists, run the following.
+Create .env only if it does not exist. Never commit this file.
 
     if (!(Test-Path .env)) { Copy-Item .env.example .env }
 
-Edit .env locally. Put your own key in OPENAI_API_KEY. Keep OPENAI_MODEL at gpt-4o-mini or set a compatible Chat Completions model that supports JSON mode. Do not paste the provider key into the dashboard, GitHub, a screenshot or a chat. A provider account with access and available billing is required. The key remains on the server. Provider usage may incur charges.
+| Provider | Server settings |
+| --- | --- |
+| Local rules | Default without a key. No model service required. |
+| OpenAI | Set AI_PROVIDER=openai, OPENAI_API_KEY and a JSON-capable OPENAI_MODEL. Provider usage may incur charges. |
+| Ollama | Set AI_PROVIDER=ollama and OLLAMA_MODEL to an installed compatible model. Start the local runtime on 127.0.0.1 port 11434 in the same network namespace as Signal. |
 
-Restart the server. First run local analysis and inspect **Condensed model input**. Open **View logs**, enable the OpenAI checkbox and click **Analyze incident**. The checkbox opts in for the report and subsequent assistant questions for that report. Changing input text or importing a file clears the checkbox. If the server requires an access token, enter the separate Signal token. Verify the engine label on each result. AI configured only indicates the presence of settings.
+Restart Node after configuration. Review a local report first. Enable the provider checkbox in **View logs** and run again. The provider receives masked top patterns and, for questions, the masked question. Every assistant request resends the input to the Signal backend for fresh grouping. Changing samples returns to local mode. Live OpenAI or Live Ollama indicates a validated response. AI configured means settings are present. Timeouts after 25 seconds, rate limits, malformed JSON and invalid citations degrade to labeled local output. Local rules and local lookup remain available without provider credentials.
 
-The server sends a fixed instruction and masked patterns. An assistant request also sends a masked question. The app requests store=false. Provider handling is outside this app's control. A 25-second timeout, invalid JSON, invalid citations, quota limits or provider errors trigger a labeled local fallback. Wrong hosted credentials return HTTP 403. Troubleshoot by checking environment names, server restart, model access, billing and connectivity. Provider errors are deliberately hidden from the browser.
+## Verification and measured results
 
-## Architecture and rationale
+    node --test test.js advanced.test.js
+    node browser-test.js
+    node benchmark.js
+    node audit-git.js
 
-    Browser  →  POST /analyze  →  validate → mask → group → top N
-       ↑                                        │           │
-       │                               masked events        ├─ local signatures
-       │                               for charts/search    └─ optional OpenAI → validate
-       └────────────────────────────── report + evidence ←───────────────┘
-    Browser  →  POST /ask      →  recompute selected groups → AI or lookup
+Run each separately. The browser harness uses http://127.0.0.1:3011 and displays PASS at the top. Stop it after testing. It uses synthetic data and intercepts download and print controls. The Git scanner requires an initialized repository and Git on PATH. It checks the staged index and reachable historical file versions for sensitive filenames and common credential patterns. Binary data and unconventional secrets need manual review. Regenerate the eight named sample files with node generate.js only when intentionally replacing them.
 
-- **Node.js and vanilla JavaScript** share a language between browser and server. Built-in HTTP, fetch, crypto and test modules minimize installation problems during a timed lab. SVG charts, HTML details and print styles work without a CDN. The trade-off is manual validation, accessibility and chart code.
-- **analysis.js** joins common Python and indented stack frames. It parses ISO and Nginx timestamps, assumes UTC for missing zones, masks common credentials and assigns severity. A normalized signature removes volatile IDs, IPs and many numbers. Each Map entry retains a count, first/last observed time and a representative masked message. Numeric masking can merge distinct incidents. Timestamp parsing and trace recognition are heuristic.
-- **server.js** serves only named resources. POST /analyze accepts JSON with logs, top and ai. POST /ask also requires question, up to 500 characters. GET /status reports configuration flags. The server recomputes context for each question, avoiding stored sessions at the cost of sending the input to the Signal backend again.
-- **public/app.js** builds charts from records, groups the filtered results and renders user text using textContent. Frequency uses up to 24 equal time bins with second granularity for error and critical events. The checklist is temporary. Only the theme preference is persisted locally.
-- **Cost** for B input characters, n events and k unique patterns is expected O(B + k log k) time with bounded lines, typical regex matches and expected Map operations. Space is O(B + n + k) including masked records. A search scans the records and sorts matching groups. Parsing and serialization run on the Node event loop. A larger deployment should use worker threads, streaming ingestion, backpressure and indexed search.
-- **Confidence** is qualitative. High indicates a direct signature such as KeyError or a refused connection. Medium indicates symptoms with alternatives, such as HTTP 504. Low indicates insufficient evidence. Local rules check specific signatures before broad symptoms. AI receives the same definitions. Severity describes the supporting log event. Neither field proves business impact or a causal chain.
+**26 automated tests passed** on Node 24.21.0. The same offline rules ranked the expected mechanism first in 8/8 ungrouped parsed fixtures and 8/8 grouped fixtures. These synthetic cases target known signatures and are not an independent validation set. No live model accuracy is claimed.
 
-## Evidence and reproducibility
-
-Run node test.js for the 16 server and pipeline tests. Run node browser-test.js separately and visit http://127.0.0.1:3011 to exercise the isolated browser harness. Look for PASS in the output at the top. Stop that process after testing. The harness uses synthetic logs, intercepts download and print actions and never needs a live provider. Run node generate.js only to regenerate the six named fixtures, which it overwrites.
-
-| Synthetic fixture | Planted mechanism | Events | Groups | Estimated tokens before → after |
+| Fixture | Planted mechanism | Events | Groups | Estimated tokens before → after |
 | --- | --- | ---: | ---: | ---: |
-| database | Connection pool exhausted | 120 | 5 | 1,672 → 187 |
-| python | Missing email dictionary key | 120 | 3 | 4,094 → 142 |
-| nginx | Refused upstream connection | 120 | 3 | 3,602 → 142 |
-| replica | No space for Postgres WAL | 484 | 4 | 6,813 → 157 |
-| worker | Missing amount dictionary key | 483 | 2 | 19,148 → 107 |
-| gateway | Upstream latency and 504 | 483 | 3 | 10,929 → 125 |
+| database | Connection pool exhaustion | 120 | 5 | 1,672 → 187 |
+| nginx | Upstream connection refused | 120 | 3 | 3,602 → 142 |
+| python | Missing email key | 120 | 3 | 4,094 → 142 |
+| worker | Missing amount key | 483 | 2 | 19,148 → 107 |
+| gateway | Upstream timeout | 483 | 3 | 10,929 → 125 |
+| replica | Disk full during WAL write | 484 | 4 | 6,813 → 157 |
+| auth | Expired login token | 360 | 2 | 13,005 → 97 |
+| outage | No healthy backend replicas | 460 | 4 | 10,245 → 183 |
 
-On Node 24.21.0 with the default selection, local rules ranked the planted mechanism first in 6 of 6 fixtures. These are known synthetic examples, including related failure types. They do not measure generalization or live model accuracy. Provider tests use mocks. Two Edge headless viewport checks passed and a PDF was generated from the local report.
+Combined estimated reduction was **98.36%** from 69,508 to 1,140. No compatible tokenizer was installed. Estimates round up JavaScript string length divided by four for each input and serialized pattern array. Prompt and response tokens are excluded. Short inputs can expand.
 
-Estimated summary reduction across all fixtures was 98.14%, calculated as 100 × (1 − 860 / 46,258). The estimate rounds up JavaScript string length divided by four separately for the input and serialized patterns. The ratio is raw divided by compact. Short logs may expand. Prompt overhead, assistant calls and output tokens are excluded. Timing uses performance.now on the server from preprocessing through report creation, including provider wait, excluding upload, serialization and rendering. No fixed speed target is claimed.
+### Local benchmark
 
-## Security and deployment
+The [recorded run](docs/benchmark.json) cycles synthetic outage lines, with one warm-up and five timed trials per size. Timings include grouping, correlation and local diagnosis. They exclude network, browser, provider and export work. Process resident memory is sampled after trials and includes earlier runs. It is neither peak memory nor isolated request cost.
 
-- Raw logs go to the Signal server even in local rules mode. No application database, uploaded files or request bodies are written to disk by the app. Browser memory contains the original input. Use sanitized samples on shared systems. Masking covers common credential assignments, authorization/cookie headers, bearer/basic values, selected key prefixes, JWTs, URL credentials, emails and IPv4. Private key blocks are rejected. Unusual formats, split values, identifiers and personal data can remain.
-- Treat logs and model output as untrusted. There is no model tool execution. The server validates response structure, confidence vocabulary and cited IDs. Valid citations cannot guarantee factual accuracy. Prompt injection remains possible. Check the original logs before acting.
-- Payload sizes, a fixed file allowlist, exact origin checks for browser POSTs, CSP, text-only rendering and no-store responses limit exposure. Process-wide fixed windows cap POSTs at 120 and provider attempts at 12 per minute. These shared counters reset on restart and can deny service to other users.
-- Keep defaults for local development. For managed Docker hosting use the Dockerfile, expose the platform PORT, set HOST=0.0.0.0 and set PUBLIC_ORIGIN to the exact HTTPS origin without a trailing slash. Configure health checks at /status. The container runs as the node user. For a local Docker smoke test use the commands below.
+| Events | Median ms | Events/s | Process RSS MiB |
+| ---: | ---: | ---: | ---: |
+| 100 | 1.32 | 75,867 | 50.3 |
+| 1,000 | 8.02 | 124,632 | 56.1 |
+| 10,000 | 75.98 | 131,612 | 127.5 |
+| 40,000 | 311.28 | 128,503 | 237.7 |
 
-      docker build -t signal-lab .
-      docker run --rm -p 127.0.0.1:3000:3000 signal-lab
+Dashboard timing includes provider wait when enabled and excludes upload, response serialization and rendering. Heap deltas may be negative after garbage collection.
 
-- On hosted services keep AI off by default. To enable it set OPENAI_API_KEY and a separate AI_ACCESS_TOKEN of at least 24 random characters in a secret manager. Generate one locally with the command below. Distribute it privately to approved users only.
+## Security and operational limits
 
-      node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+- Raw logs go to the Signal backend, even in rules mode. Keep real logs off public demos. Redaction covers common credential assignments, authorization and cookie headers, selected key prefixes, bearer tokens, URL credentials, email, phone fields and common personal identifiers. Private key blocks are rejected. Masking is best effort. Sanitize before upload and review before external analysis.
+- The browser renders text with textContent. Fixed static paths, no-store responses, CSP, exact browser origin checks, payload caps, concurrency limits and rate controls reduce exposure. The history store keeps only numeric summaries, timestamps and hashed random scopes in memory. It returns ten previous summaries per page and retains at most 500 globally. Reloading resets the browser scope. Restarting clears SQLite.
+- Provider prompts isolate untrusted data. Common instruction-smuggling phrases trigger fallback. There are no model tools. Schema and citation checks prevent unknown pattern IDs but cannot establish factual accuracy or eliminate prompt injection. Verify all recommendations.
+- Use a private secret manager for credentials. The blank .env.example documents settings. The Git and Docker ignore rules exclude local secret files and unrelated logs. Do not publish incident exports.
 
-- The shared token protects AI calls only. Public local-rule endpoints still accept uploads. Before handling real logs, place the whole service behind HTTPS, authenticated access, request limits and per-user quotas. Disable body/header capture in proxies and tracing systems. Set provider spend caps. Never deploy the browser test harness. A static-only host cannot run the Node API.
-- The [verification workflow](.github/workflows/verify.yml) checks browser script syntax, runs the Node suite and smoke-tests the Docker image. Live provider calls and public hosting require separate verification.
+## Docker and online deployment
+
+    docker build -t signal-lab .
+    docker run --rm -p 127.0.0.1:3000:3000 signal-lab
+
+1. Push the reviewed source to a GitHub repository. Inspect the [CI workflow](.github/workflows/verify.yml) for tests, history scan and container checks.
+2. In a Docker-capable web service connect the repository using the root Dockerfile. Review the pricing plan before creating resources. Static GitHub Pages cannot run this API.
+3. Set HOST=0.0.0.0, use the assigned PORT and set PUBLIC_ORIGIN to the exact browser HTTPS origin without a trailing slash. Set the health path to /health. Start in local mode with synthetic samples.
+4. For hosted AI add a separate AI_ACCESS_TOKEN of at least 24 random characters and the provider settings as secrets. The token gates AI calls only. Put the entire service behind HTTPS and authenticated access before handling real logs. Add per-user quotas, disable proxy body and authorization logging, and configure spending limits.
+5. Verify /health, analyze a sample and check the report engine. Never deploy the browser test harness. Container builds, live model behavior and hosted deployments require their own verification.

@@ -24,4 +24,18 @@ for(let i=0;i<60;i++){
     samples.gateway.push(time+(j%3===2?' ERROR GET /checkout HTTP 504':' [error] upstream timed out while reading response header from upstream, request_id='+id))
   }
 }
+samples.auth=[]
+samples.outage=[]
+for(let i=0;i<360;i++){
+  const time=new Date(Date.UTC(2026,11,10,11,0,i)).toISOString()
+  const incident=i>=215&&i<265
+  samples.auth.push(JSON.stringify({timestamp:time,service:'identity',level:incident?'ERROR':'INFO',
+    message:incident?'Login rejected: token expired':'Session validated',status:incident?401:200,trace_id:'login-'+i}))
+  const trace='order-'+i
+  samples.outage.push(time+' service=edge upstream=checkout trace_id='+trace+(incident?' ERROR HTTP 503':' INFO HTTP 200'))
+  if(incident){
+    samples.outage.push(time.replace('.000Z','.100Z')+' ERROR service=checkout trace_id='+trace+' payment request failed')
+    samples.outage.push(time.replace('.000Z','.250Z')+' CRITICAL service=payments trace_id='+trace+' no healthy upstream')
+  }
+}
 for(const [name,lines] of Object.entries(samples)) fs.writeFileSync('samples/'+name+'.log',lines.join('\n'))

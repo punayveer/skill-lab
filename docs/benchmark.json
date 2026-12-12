@@ -1,0 +1,127 @@
+{
+  "node": "v24.21.0",
+  "platform": "win32",
+  "rawEstimate": 69508,
+  "compactEstimate": 1140,
+  "estimatedReduction": 98.36,
+  "fixtures": [
+    {
+      "name": "database",
+      "events": 120,
+      "patterns": 5,
+      "raw": 1672,
+      "compact": 187,
+      "full": "Database connection pool exhausted",
+      "grouped": "Database connection pool exhausted",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "nginx",
+      "events": 120,
+      "patterns": 3,
+      "raw": 3602,
+      "compact": 142,
+      "full": "Upstream connection refused",
+      "grouped": "Upstream connection refused",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "python",
+      "events": 120,
+      "patterns": 3,
+      "raw": 4094,
+      "compact": 142,
+      "full": "Missing dictionary key",
+      "grouped": "Missing dictionary key",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "worker",
+      "events": 483,
+      "patterns": 2,
+      "raw": 19148,
+      "compact": 107,
+      "full": "Missing dictionary key",
+      "grouped": "Missing dictionary key",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "gateway",
+      "events": 483,
+      "patterns": 3,
+      "raw": 10929,
+      "compact": 125,
+      "full": "Upstream latency",
+      "grouped": "Upstream latency",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "replica",
+      "events": 484,
+      "patterns": 4,
+      "raw": 6813,
+      "compact": 157,
+      "full": "Disk capacity exhausted",
+      "grouped": "Disk capacity exhausted",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "auth",
+      "events": 360,
+      "patterns": 2,
+      "raw": 13005,
+      "compact": 97,
+      "full": "Expired authentication credential",
+      "grouped": "Expired authentication credential",
+      "fullMatch": true,
+      "groupedMatch": true
+    },
+    {
+      "name": "outage",
+      "events": 460,
+      "patterns": 4,
+      "raw": 10245,
+      "compact": 183,
+      "full": "No healthy backend replicas",
+      "grouped": "No healthy backend replicas",
+      "fullMatch": true,
+      "groupedMatch": true
+    }
+  ],
+  "performanceRuns": [
+    {
+      "events": 100,
+      "bytes": 8789,
+      "medianMs": 1.32,
+      "eventsPerSecond": 75867,
+      "processRSSMiB": 50.3
+    },
+    {
+      "events": 1000,
+      "bytes": 88989,
+      "medianMs": 8.02,
+      "eventsPerSecond": 124632,
+      "processRSSMiB": 56.1
+    },
+    {
+      "events": 10000,
+      "bytes": 890854,
+      "medianMs": 75.98,
+      "eventsPerSecond": 131612,
+      "processRSSMiB": 127.5
+    },
+    {
+      "events": 40000,
+      "bytes": 3563479,
+      "medianMs": 311.28,
+      "eventsPerSecond": 128503,
+      "processRSSMiB": 237.7
+    }
+  ]
+}

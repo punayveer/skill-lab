@@ -1,6 +1,9 @@
 *
 !analysis.js
 !server.js
+!signals.js
+!provider.js
+!history.js
 !public/
 public/*
 !public/index.html
@@ -14,3 +17,5 @@ samples/*
 !samples/replica.log
 !samples/gateway.log
 !samples/worker.log
+!samples/auth.log
+!samples/outage.log

@@ -6,6 +6,7 @@ const clock=t=>t?t.slice(11,19):'—'
 const pct=n=>n.toFixed(1)+'%'
 const editor=$('editor'), logs=$('logs'), sample=$('sample')
 let report,submitted,selected,revision=0,groupLimit=20
+const session=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 function add(parent,tag,text='',cls=''){
   const el=document.createElement(tag)
   el.textContent=text
@@ -59,8 +60,10 @@ function drawMetrics(r){
   metric('Unique patterns',format(r.unique),r.patterns.length+' in report','M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5')
   metric('Est. token savings',pct(r.savings),format(r.raw)+' → '+format(r.compact)+' · '+r.ratio.toFixed(2)+'×','M4 4l6 6M4 10h6V4M20 20l-6-6m0 6v-6h6')
 }
-function filter({level='',id,bucket}={}){
+function filter({level='',id,bucket,service=''}={}){
   selected={id,bucket}
+  $('service').value=service
+  $('traces').checked=false
   $('level').value=level
   $('search').value=''
   groupLimit=20
@@ -121,6 +124,11 @@ function frequency(r){
   const gradient=svg(svg(chart,'defs',{}),'linearGradient',{id:'shade',x1:'0%',y1:'0%',x2:'0%',y2:'100%'})
   for(const [offset,a] of [[0,.25],[1,.02]])svg(gradient,'stop',{offset,'stop-color':'var(--accent)','stop-opacity':a})
   const line=bins.map((b,i)=>(i?'L':'M')+x(i)+' '+y(b.count)).join(' ')
+  for(const burst of r.anomalies){
+    const left=Math.max(32,32+(burst.start-lo)*dx/width)
+    const right=Math.min(584,32+(burst.end-lo)*dx/width)
+    svg(chart,'rect',{x:left,y:8,width:right-left,height:138,fill:'var(--warning)',opacity:0.16})
+  }
   svg(chart,'path',{d:line+' V146 H'+x(0)+' Z',fill:'url(#shade)'})
   svg(chart,'path',{d:line,stroke:'var(--accent)','stroke-width':2.6,'stroke-linejoin':'round',fill:'none'})
   bins.forEach((b,i)=>{
@@ -130,7 +138,7 @@ function frequency(r){
     const label=time(iso(b.start))+' UTC · '+b.count+' errors in '+width/1000+'s'
     interactive(hit,label,()=>jump({bucket:b}),()=>$('readout').textContent=label)
   })
-  const hint='Select an interval to inspect errors.'+(missed?' '+missed+' undated errors excluded.':'')
+  const hint=(r.anomalies.length?'Amber marks unusual windows. ':'')+'Select an interval to inspect errors.'+(missed?' '+missed+' undated errors excluded.':'')
   $('readout').textContent=hint
   chart.onmouseleave=()=>$('readout').textContent=hint
 }
@@ -149,10 +157,10 @@ function insights(r){
     btn.onclick=()=>jump({id:h.id})
   })
   const steps=empty('steps')
-  for(const text of r.steps){
+  for(const [index,text] of r.steps.entries()){
     const label=add(steps,'label','','step')
     add(label,'input').type='checkbox'
-    add(label,'span',text)
+    add(label,'span',(index+1)+'. '+text)
   }
   const events=empty('events')
   for(const e of r.timeline){
@@ -182,16 +190,70 @@ function insights(r){
   if(!bars.children.length)add(bars,'p','No repeated events in this selection.')
 }
 
+function diagnostics(r){
+  const service=empty('service')
+  add(service,'option','All services').value=''
+  for(const name of r.services)add(service,'option',name)
+  $('impact').textContent='Observed · '+r.errors+' error or critical events'+(r.impact.count?' across '+r.impact.count+' named service'+(r.impact.count===1?'':'s'):'')+
+    (r.rescued.length?' · Protected '+r.rescued.map(id=>'P'+id).join(', '):'')
+  const graph=empty('graph')
+  if(!r.links.length)add(graph,'p','No linked services found. Try the Checkout service outage sample to inspect a traced request.')
+  for(const edge of r.links){
+    const row=add(graph,'div','','edge '+edge.kind)
+    for(const name of [edge.from,edge.to]){
+      if(name===edge.to){
+        const arrow=add(row,'button',edge.kind+' ×'+edge.count,'arrow')
+        arrow.title='Inspect supporting group P'+edge.ids.at(-1)
+        arrow.onclick=()=>jump({id:edge.ids.at(-1)})
+      }
+      const btn=add(row,'button',name)
+      btn.disabled=!r.services.includes(name)
+      btn.onclick=()=>jump({service:name})
+    }
+  }
+  if(r.links.length)add(graph,'p','Select a service to filter logs or an arrow for evidence. Shared traces suggest a sequence. Confirm dependencies with tracing.')
+  const bursts=empty('bursts')
+  if(!r.anomalies.length)add(bursts,'p','No qualifying spike. Detection needs at least 200 seconds of dated observations and a rise above the baseline.')
+  for(const b of r.anomalies){
+    const btn=add(bursts,'button','','burst')
+    const at=ms=>new Date(ms).toISOString()
+    add(btn,'b',time(at(b.start))+' – '+clock(at(b.end)))
+    add(btn,'div',b.count+' errors · baseline '+b.mean.toFixed(1)+' · threshold '+b.limit.toFixed(1))
+    const bar=add(btn,'progress')
+    bar.max=r.anomalies[0].count
+    bar.value=b.count
+    btn.onclick=()=>jump({bucket:b})
+  }
+  if(r.anomalies.length)add(bursts,'p','Threshold uses six prior windows and three standard deviations with a minimum noise floor. Select a burst to inspect the contributing events.')
+  const compare=empty('compare')
+  add(compare,'option',r.previous.length?'Compare with previous…':'Analyze another incident to compare').value=''
+  compare.disabled=!r.previous.length
+  empty('delta')
+  r.previous.forEach((s,i)=>add(compare,'option',time(s.generated)+' UTC · '+s.events+' events').value=i)
+  compare.onchange=()=>{
+    const p=r.previous[compare.value]
+    const target=empty('delta')
+    if(!p)return
+    const change=(a,b)=>((a>b?'+':'')+(a-b))
+    target.textContent='Current minus selected · events '+change(r.events,p.events)+' · errors '+change(r.errors,p.errors)+' · critical '+change(r.levels.critical,p.critical)+' · patterns '+change(r.unique,p.groups_count)+' · bursts '+change(r.anomalies.length,p.bursts)
+  }
+}
 function explore(){
   if(!report)return
   const {bucket,id}=selected
   const level=$('level').value,term=$('search').value.toLowerCase().trim()
+  const words=term.split(/\s+/).slice(0,12)
   const groups=new Map()
   let total=0
   for(const item of report.records){
+    if($('service').value&&item.service!==$('service').value)continue
+    if($('traces').checked&&!item.text.includes('\n'))continue
     if(id&&id!==item.id||level&&level!==item.level)continue
     if(bucket&&(!['critical','error'].includes(item.level)||!item.time||Date.parse(item.time)<bucket.start||Date.parse(item.time)>=bucket.end))continue
-    if(term&&!('p'+item.id+' '+item.time+' '+item.text).toLowerCase().includes(term))continue
+    if(term){
+      const value=('p'+item.id+' '+item.time+' '+item.text).toLowerCase()
+      if(!words.every(w=>w.startsWith('-')?!value.includes(w.slice(1)):value.includes(w)))continue
+    }
     if(!groups.has(item.id))groups.set(item.id,[])
     groups.get(item.id).push(item)
     total++
@@ -223,13 +285,14 @@ function explore(){
   $('more').hidden=groups.size<=groupLimit
 }
 $('more').onclick=()=>{groupLimit+=20;explore()}
-$('search').oninput=$('level').onchange=()=>{groupLimit=20;explore()}
+$('search').oninput=$('level').onchange=$('service').onchange=$('traces').onchange=()=>{groupLimit=20;explore()}
 $('reset').onclick=()=>filter()
 function draw(r,name){
   report=r
   $('mode').textContent=r.mode
   $('source').textContent=name+' · '+r.processingMs.toFixed(2)+' ms server time'
-  $('engine').textContent=submitted.ai?'OpenAI requested · fallback available':'Local lookup'
+  $('engine').textContent=submitted.ai?$('provider').textContent+' requested · fallback available':'Local lookup'
+  diagnostics(r)
   drawMetrics(r)
   severity(r)
   frequency(r)
@@ -237,7 +300,7 @@ function draw(r,name){
   filter()
   $('context').textContent=JSON.stringify(r.patterns,null,2)
   $('payload').open=false
-  $('foot').textContent='Generated '+time(r.generated)+' UTC · Token estimates use 4 characters per token, excluding prompts and answers. Negative savings indicate expansion. Confidence is qualitative. Verify findings against the logs.'
+  $('foot').textContent='Generated '+time(r.generated)+' UTC · '+format(Math.round(r.eventsPerSecond))+' events/s · process RSS '+(r.rssBytes/1048576).toFixed(1)+' MiB · heap change '+(r.heapDeltaBytes/1048576).toFixed(2)+' MiB. Token estimates use 4 characters per token, excluding prompts and answers. Confidence is qualitative. Verify findings against the logs.'
   empty('chat')
   $('question').value=''
   $('send').disabled=false
@@ -246,7 +309,7 @@ function draw(r,name){
   $('empty').hidden=true
 }
 $('json').onclick=()=>{
-  const {records,...safe}=report
+  const {records,previous,...safe}=report
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}))
   link.download='signal-'+report.generated.slice(0,10)+'.json'
@@ -259,7 +322,8 @@ window.onafterprint=()=>{$('timeline').open=expanded}
 $('print').onclick=()=>window.print()
 async function post(route,input){
   const {token,sample,...body}=input
-  const headers={'Content-Type':'application/json'}
+  const headers={'Content-Type':'application/json','X-Signal-Session':session}
+  body.large=true
   if(body.ai&&token)headers['X-Signal-Token']=token
   const response=await fetch(route,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(35000)})
   if(!response.headers.get('Content-Type')?.includes('application/json'))throw Error('Unexpected response. Check the Signal server.')
@@ -294,6 +358,7 @@ for(const btn of $('suggestions').children)btn.onclick=()=>{
   $('ask').requestSubmit()
 }
 function busy(state){
+  $('output').setAttribute('aria-busy',String(state))
   $('run').disabled=state
   $('run').textContent=state?'Analyzing…':'Analyze incident →'
   $('notice').textContent=state?'Processing logs…':''
@@ -364,14 +429,14 @@ async function readFile(file){
   const id=++revision
   busy(false)
   try{
-    if(file.size>1048576||!file.size)throw Error()
+    if(file.size>8*1048576||!file.size)throw Error()
     const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
     if(id!==revision)return
     if(text.includes('\0')||!text.trim())throw Error()
     logs.value=text
     $('ai').checked=false
     $('error').textContent=''
-  }catch{if(id===revision)$('error').textContent='Choose a nonempty UTF-8 text file up to 1 MiB.'}
+  }catch{if(id===revision)$('error').textContent='Choose a nonempty UTF-8 text file up to 8 MiB.'}
 }
 $('drop').onclick=()=>$('file').click()
 $('file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''}
@@ -385,10 +450,11 @@ window.ondrop=e=>{
   else{edit(true);$('error').textContent='Drop one file at a time.'}
 }
 fetch('/status').then(r=>r.json()).then(s=>{
+  $('provider').textContent=s.provider
   $('status').textContent=s.enabled?'AI configured':'Local mode'
   $('ai').disabled=!s.enabled
   $('token').hidden=!s.enabled||!s.locked
-  if(!s.enabled)$('privacy').textContent='Local rules only. Configure OPENAI_API_KEY on the server to enable AI. Remove sensitive data before uploading.'
+  if(!s.enabled)$('privacy').textContent='Local rules only. Configure a model and any required hosted access token on the server to enable AI. Remove sensitive data before uploading.'
 }).catch(()=>$('status').textContent='Server offline')
-sample.value='replica'
+sample.value='outage'
 sample.onchange()

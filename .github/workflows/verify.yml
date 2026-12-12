@@ -7,11 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: node --check public/app.js
-      - run: node test.js
+      - run: node --test test.js advanced.test.js
+      - run: node audit-git.js
       - run: docker build -t signal:test .
       - name: Check container
         run: |
